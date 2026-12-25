@@ -3,105 +3,51 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Figure Gallery | LittleBotsBigCity</title>
+    <title>Community Figure Gallery | LittleBotsBigCity</title>
     <link rel="stylesheet" href="styles.css">
     <style>
-        .filter-bar {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin: 18px 0 22px;
-        }
-        .filter-btn {
-            padding: 8px 16px;
-            border: 1px solid #93c5fd;
-            background: #ffffff;
-            color: #1d4ed8;
-            border-radius: 999px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-        .filter-btn:hover,
-        .filter-btn.active {
-            background: #1d4ed8;
-            color: #ffffff;
-            border-color: #1d4ed8;
-        }
-        body.decepticon-mode .filter-btn {
-            background: #1e1b2e;
-            color: #d8b4fe;
-            border-color: #7e22ce;
-        }
-        body.decepticon-mode .filter-btn:hover,
-        body.decepticon-mode .filter-btn.active {
-            background: #7e22ce;
-            color: #ffffff;
-        }
-        .archive-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 20px;
-        }
-        .archive-card {
-            border: 1px solid #cbd5e1;
-            border-radius: 10px;
-            overflow: hidden;
-            background: #f8fafc;
-            display: flex;
-            flex-direction: column;
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-        }
-        .archive-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
-        }
-        body.decepticon-mode .archive-card {
-            background: #1e1b2e;
-            border-color: #6d28d9;
-        }
-        .archive-card figure {
-            margin: 0;
-        }
-        .archive-card img {
-            width: 100%;
-            height: 240px;
-            object-fit: cover;
-            display: block;
-        }
-        .archive-card figcaption {
-            padding: 14px 16px;
-        }
-        .faction-badge {
-            display: inline-block;
-            font-size: 0.78rem;
-            font-weight: 700;
-            padding: 3px 10px;
-            border-radius: 999px;
-            background: rgba(29, 78, 216, 0.12);
-            color: #1d4ed8;
-            margin-bottom: 8px;
-        }
-        body.decepticon-mode .faction-badge {
-            background: rgba(168, 85, 247, 0.2);
-            color: #d8b4fe;
-        }
-        .archive-card h3 {
-            margin: 4px 0 6px;
-            font-size: 1.08rem;
-        }
-        .archive-card p {
-            margin: 0;
-            font-size: 0.92rem;
-            line-height: 1.45;
-        }
-        .archive-card.hidden {
-            display: none;
-        }
+        .community-panel { background: rgba(29, 78, 216, 0.05); border: 1px solid #bfdbfe; border-radius: 10px; padding: 18px; margin-bottom: 24px; }
+        body.decepticon-mode .community-panel { background: rgba(147, 51, 234, 0.12); border-color: #7e22ce; }
+        .auth-tabs { display: flex; gap: 10px; margin-bottom: 14px; }
+        .tab-btn { padding: 7px 14px; border: 1px solid #93c5fd; background: #fff; color: #1d4ed8; border-radius: 6px; font-weight: 600; cursor: pointer; }
+        .tab-btn.active { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
+        body.decepticon-mode .tab-btn { background: #1e1b2e; color: #d8b4fe; border-color: #7e22ce; }
+        body.decepticon-mode .tab-btn.active { background: #7e22ce; color: #fff; }
+        .comm-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+        .comm-form .full-width { grid-column: 1 / -1; }
+        .comm-form label { display: block; font-weight: 600; font-size: 0.88rem; margin-bottom: 4px; }
+        .comm-form input, .comm-form select, .comm-form textarea { width: 100%; box-sizing: border-box; padding: 9px 11px; border: 1px solid #93c5fd; border-radius: 6px; font-family: inherit; font-size: 0.94rem; background: #fff; color: #1e293b; }
+        body.decepticon-mode .comm-form input, body.decepticon-mode .comm-form select, body.decepticon-mode .comm-form textarea { background: #1e1b2e; color: #f8fafc; border-color: #7e22ce; }
+        .primary-btn { background: #1d4ed8; color: #fff; border: none; padding: 10px 18px; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 0.95rem; }
+        .primary-btn:hover { background: #1e40af; }
+        body.decepticon-mode .primary-btn { background: #7e22ce; }
+        .secondary-btn { background: transparent; color: #1d4ed8; border: 1px solid #1d4ed8; padding: 7px 14px; border-radius: 6px; font-weight: 600; cursor: pointer; }
+        body.decepticon-mode .secondary-btn { color: #d8b4fe; border-color: #d8b4fe; }
+        .user-banner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid #cbd5e1; }
+        .status-msg { margin-top: 8px; font-weight: 600; font-size: 0.9rem; color: #1d4ed8; }
+        .status-msg.error { color: #dc2626; }
+        .filter-bar { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 22px; }
+        .filter-btn { padding: 8px 16px; border: 1px solid #93c5fd; background: #fff; color: #1d4ed8; border-radius: 999px; font-weight: 600; cursor: pointer; }
+        .filter-btn.active { background: #1d4ed8; color: #fff; }
+        body.decepticon-mode .filter-btn { background: #1e1b2e; color: #d8b4fe; border-color: #7e22ce; }
+        body.decepticon-mode .filter-btn.active { background: #7e22ce; color: #fff; }
+        .archive-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 20px; }
+        .archive-card { border: 1px solid #cbd5e1; border-radius: 10px; overflow: hidden; background: #f8fafc; }
+        body.decepticon-mode .archive-card { background: #1e1b2e; border-color: #6d28d9; }
+        .archive-card figure { margin: 0; }
+        .archive-card img { width: 100%; height: 240px; object-fit: cover; display: block; }
+        .archive-card figcaption { padding: 14px 16px; }
+        .badge-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+        .faction-badge { font-size: 0.76rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: rgba(29, 78, 216, 0.12); color: #1d4ed8; }
+        body.decepticon-mode .faction-badge { background: rgba(168, 85, 247, 0.2); color: #d8b4fe; }
+        .location-badge { font-size: 0.76rem; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: #dcfce7; color: #166534; }
+        .location-badge.private { background: #e2e8f0; color: #475569; }
+        .author-meta { font-size: 0.8rem; opacity: 0.75; margin-bottom: 8px; display: block; }
+        .delete-post-btn { margin-top: 10px; background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; padding: 5px 10px; border-radius: 5px; font-size: 0.8rem; font-weight: 600; cursor: pointer; }
+        .hidden { display: none !important; }
     </style>
 </head>
 <body>
-
     <nav class="navbar">
         <div class="nav-brand">LittleBotsBigCity</div>
         <ul class="nav-menu">
@@ -114,75 +60,120 @@
         </ul>
     </nav>
 
-
     <div class="container">
         <header>
             <img src="logo.jpg" alt="LittleBotsBigCity Logo" class="logo">
-            <h1>Outdoor Figure Gallery</h1>
-            <p>Full field archive of Transformers figures photographed across parks, trails, and NYC overlooks.</p>
+            <h1>Community Figure Gallery &amp; Shoot Spots</h1>
+            <p>Create a collector account, share your outdoor Transformers shots, and optionally tag the park, trail, or neighborhood so others can visit.</p>
         </header>
 
-        <section>
-            <h2>Expedition Archive</h2>
-            <p>Filter shots by faction below, or scroll through the complete field log.</p>
+        <section class="community-panel">
+            <div id="auth-view">
+                <h2>Join the Expedition Community</h2>
+                <div class="auth-tabs">
+                    <button type="button" class="tab-btn active" id="tab-signup" onclick="switchAuthTab('signup')">Create Account</button>
+                    <button type="button" class="tab-btn" id="tab-login" onclick="switchAuthTab('login')">Log In</button>
+                </div>
 
+                <form id="signup-form" class="comm-form" onsubmit="handleSignup(event)">
+                    <div>
+                        <label for="signup-user">Collector Username *</label>
+                        <input type="text" id="signup-user" placeholder="e.g., PrimeScoutNYC" required>
+                    </div>
+                    <div>
+                        <label for="signup-pass">Password *</label>
+                        <input type="password" id="signup-pass" placeholder="Min. 4 characters" required>
+                    </div>
+                    <div>
+                        <label for="signup-faction">Primary Faction</label>
+                        <select id="signup-faction">
+                            <option value="Autobot">Autobot</option>
+                            <option value="Decepticon">Decepticon</option>
+                            <option value="Neutral">Neutral / Both</option>
+                        </select>
+                    </div>
+                    <div class="full-width">
+                        <button type="submit" class="primary-btn">Create Account &amp; Enter</button>
+                    </div>
+                </form>
+
+                <form id="login-form" class="comm-form hidden" onsubmit="handleLogin(event)">
+                    <div>
+                        <label for="login-user">Collector Username *</label>
+                        <input type="text" id="login-user" required>
+                    </div>
+                    <div>
+                        <label for="login-pass">Password *</label>
+                        <input type="password" id="login-pass" required>
+                    </div>
+                    <div class="full-width">
+                        <button type="submit" class="primary-btn">Log In</button>
+                    </div>
+                </form>
+                <div id="auth-status" class="status-msg"></div>
+            </div>
+
+            <div id="post-view" class="hidden">
+                <div class="user-banner">
+                    <div>Logged in as: <strong id="current-username"></strong> (<span id="current-user-faction"></span>)</div>
+                    <button type="button" class="secondary-btn" onclick="handleLogout()">Log Out</button>
+                </div>
+
+                <h3>Post a Figure &amp; Optional Shoot Spot</h3>
+                <form id="post-form" class="comm-form" onsubmit="handleCreatePost(event)">
+                    <div>
+                        <label for="post-title">Figure &amp; Shot Title *</label>
+                        <input type="text" id="post-title" placeholder="e.g., Bumblebee — River Trail" required>
+                    </div>
+                    <div>
+                        <label for="post-faction">Figure Faction *</label>
+                        <select id="post-faction">
+                            <option value="autobot">Autobot</option>
+                            <option value="decepticon">Decepticon</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="post-image-file">Upload Photo (from Device)</label>
+                        <input type="file" id="post-image-file" accept="image/*">
+                    </div>
+                    <div>
+                        <label for="post-image-url">Or Paste Image URL / Filename</label>
+                        <input type="text" id="post-image-url" placeholder="e.g., OptimusD.jpg">
+                    </div>
+                    <div>
+                        <label for="post-loc-privacy">Location Sharing Preference</label>
+                        <select id="post-loc-privacy" onchange="toggleLocationInput()">
+                            <option value="exact">Share Exact Spot (Park / Landmark)</option>
+                            <option value="area">Share General Area / Borough Only</option>
+                            <option value="private">Keep Location Private</option>
+                        </select>
+                    </div>
+                    <div id="location-input-wrapper">
+                        <label for="post-location">Shoot Location / Area</label>
+                        <input type="text" id="post-location" placeholder="e.g., Van Cortlandt Park, Bronx, NY">
+                    </div>
+                    <div class="full-width">
+                        <label for="post-notes">Field Notes &amp; Camera Tips *</label>
+                        <textarea id="post-notes" rows="3" placeholder="Lighting, angle, or tips for visiting this spot..." required></textarea>
+                    </div>
+                    <div class="full-width">
+                        <button type="submit" class="primary-btn">Publish to Community Gallery</button>
+                    </div>
+                </form>
+                <div id="post-status" class="status-msg"></div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Community &amp; Field Archive</h2>
+            <p>Green location badges show spots open for fellow collectors to visit.</p>
             <div class="filter-bar">
-                <button class="filter-btn active" onclick="filterGallery('all', this)">All Figures (4)</button>
+                <button class="filter-btn active" id="filter-all" onclick="filterGallery('all', this)">All Figures</button>
                 <button class="filter-btn" onclick="filterGallery('autobot', this)">Autobots</button>
                 <button class="filter-btn" onclick="filterGallery('decepticon', this)">Decepticons</button>
+                <button class="filter-btn" onclick="filterGallery('has-location', this)">Shared Locations Only</button>
             </div>
-
-            <div class="archive-grid" id="archive-grid">
-                <!-- PHOTO 1 -->
-                <article class="archive-card" data-faction="autobot">
-                    <figure>
-                        <img src="OptimusD.jpg" alt="Optimus Prime Outdoor Shot">
-                        <figcaption>
-                            <span class="faction-badge">Autobot • Commander</span>
-                            <h3>Optimus Prime — Field Recon</h3>
-                            <p>Captured outdoors with natural lighting and low-angle forced perspective to give the Autobot leader towering scale.</p>
-                        </figcaption>
-                    </figure>
-                </article>
-
-                <!-- PHOTO 2 -->
-                <article class="archive-card" data-faction="autobot">
-                    <figure>
-                        <img src="Jazz.png" alt="Autobot Jazz Sunny Day Shot">
-                        <figcaption>
-                            <span class="faction-badge">Autobot • Special Ops</span>
-                            <h3>Jazz — A Sunny Day Out</h3>
-                            <p>Shot in bright afternoon sunlight highlighting crisp white and blue paint details against natural outdoor foliage.</p>
-                        </figcaption>
-                    </figure>
-                </article>
-
-                <!-- PHOTO 3 -->
-                <article class="archive-card" data-faction="autobot">
-                    <figure>
-                        <img src="JazzAt.jpg" alt="Jazz Overpass Lookout Shot">
-                        <figcaption>
-                            <span class="faction-badge">Autobot • Highway Watch</span>
-                            <h3>Jazz — Overpass Lookout</h3>
-                            <p>Perched high above the highway watching city traffic roll by below during an urban expedition.</p>
-                        </figcaption>
-                    </figure>
-                </article>
-
-                <!-- PHOTO 4 -->
-                <article class="archive-card" data-faction="decepticon">
-                    <figure>
-                        <img src="ShockWave.png" alt="Decepticon Shockwave Outdoor Shot">
-                        <figcaption>
-                            <span class="faction-badge">Decepticon • Scientific Ops</span>
-                            <h3>Shockwave — Sector Scan</h3>
-                            <p>Decepticon field deployment captured in full Cybertronian purple while scanning an outdoor perimeter.</p>
-                        </figcaption>
-                    </figure>
-                </article>
-
-               
-            </div>
+            <div class="archive-grid" id="archive-grid"></div>
         </section>
 
         <footer>
@@ -195,17 +186,12 @@
             <p>&copy; 2026 LittleBotsBigCity. All Rights Reserved.</p>
         </footer>
     </div>
-
-      <script>
+    <script>
         const toggleBtn = document.getElementById('theme-toggle');
-
-        // 1. Load saved theme immediately when any page opens
         if (localStorage.getItem('siteTheme') === 'decepticon') {
             document.body.classList.add('decepticon-mode');
             if (toggleBtn) toggleBtn.textContent = 'Autobot Mode 🛡️';
         }
-
-        // 2. Save theme choice whenever the button is clicked
         if (toggleBtn) {
             toggleBtn.addEventListener('click', () => {
                 document.body.classList.toggle('decepticon-mode');
@@ -214,7 +200,214 @@
                 toggleBtn.textContent = isDecepticon ? 'Autobot Mode 🛡️' : 'Decepticon Mode 👾';
             });
         }
-    </script>
 
+        const DEFAULT_POSTS = [
+            { id: 'seed-1', title: 'Optimus Prime — Field Recon', faction: 'autobot', author: 'Shane (Founder)', image: 'OptimusD.jpg', locPrivacy: 'area', location: 'Bronx Trails, NY', notes: 'Captured outdoors with natural lighting and low-angle forced perspective.', createdAt: 'Featured' },
+            { id: 'seed-2', title: 'Jazz — A Sunny Day Out', faction: 'autobot', author: 'Shane (Founder)', image: 'Jazz.png', locPrivacy: 'exact', location: 'Pelham Bay Park, Bronx, NY', notes: 'Shot in bright afternoon sunlight highlighting crisp white and blue paint details.', createdAt: 'Featured' },
+            { id: 'seed-3', title: 'Jazz — Overpass Lookout', faction: 'autobot', author: 'Shane (Founder)', image: 'JazzAt.jpg', locPrivacy: 'area', location: 'NYC Highway Overlook', notes: 'Perched high above the highway watching city traffic roll by below.', createdAt: 'Featured' },
+            { id: 'seed-4', title: 'Shockwave — Sector Scan', faction: 'decepticon', author: 'Shane (Founder)', image: 'ShockWave.png', locPrivacy: 'private', location: '', notes: 'Decepticon field deployment captured in full Cybertronian purple.', createdAt: 'Featured' }
+        ];
+
+        let currentFilter = 'all';
+        const getUsers = () => JSON.parse(localStorage.getItem('lbbc_users') || '[]');
+        const saveUsers = (u) => localStorage.setItem('lbbc_users', JSON.stringify(u));
+        const getCurrentUser = () => JSON.parse(localStorage.getItem('lbbc_current_user') || 'null');
+        const getCommunityPosts = () => JSON.parse(localStorage.getItem('lbbc_posts') || '[]');
+        const saveCommunityPosts = (p) => localStorage.setItem('lbbc_posts', JSON.stringify(p));
+
+        function switchAuthTab(tab) {
+            document.getElementById('tab-signup').classList.toggle('active', tab === 'signup');
+            document.getElementById('tab-login').classList.toggle('active', tab === 'login');
+            document.getElementById('signup-form').classList.toggle('hidden', tab !== 'signup');
+            document.getElementById('login-form').classList.toggle('hidden', tab !== 'login');
+            document.getElementById('auth-status').textContent = '';
+        }
+
+        function handleSignup(e) {
+            e.preventDefault();
+            const username = document.getElementById('signup-user').value.trim();
+            const password = document.getElementById('signup-pass').value;
+            const faction = document.getElementById('signup-faction').value;
+            const status = document.getElementById('auth-status');
+            if (username.length < 3 || password.length < 4) {
+                status.className = 'status-msg error';
+                status.textContent = 'Username needs 3+ chars and password needs 4+ chars.';
+                return;
+            }
+            const users = getUsers();
+            if (users.some(u => u.username.toLowerCase() === username.toLowerCase())) {
+                status.className = 'status-msg error';
+                status.textContent = 'Username already taken.';
+                return;
+            }
+            users.push({ username, password, faction });
+            saveUsers(users);
+            localStorage.setItem('lbbc_current_user', JSON.stringify({ username, faction }));
+            e.target.reset();
+            updateAuthUI();
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            const username = document.getElementById('login-user').value.trim();
+            const password = document.getElementById('login-pass').value;
+            const status = document.getElementById('auth-status');
+            const match = getUsers().find(u => u.username.toLowerCase() === username.toLowerCase() && u.password === password);
+            if (!match) {
+                status.className = 'status-msg error';
+                status.textContent = 'Invalid username or password.';
+                return;
+            }
+            localStorage.setItem('lbbc_current_user', JSON.stringify({ username: match.username, faction: match.faction }));
+            e.target.reset();
+            updateAuthUI();
+        }
+
+        function handleLogout() {
+            localStorage.removeItem('lbbc_current_user');
+            updateAuthUI();
+        }
+
+        function updateAuthUI() {
+            const user = getCurrentUser();
+            document.getElementById('auth-view').classList.toggle('hidden', !!user);
+            document.getElementById('post-view').classList.toggle('hidden', !user);
+            if (user) {
+                document.getElementById('current-username').textContent = user.username;
+                document.getElementById('current-user-faction').textContent = user.faction;
+            }
+            renderGallery();
+        }
+
+        function toggleLocationInput() {
+            const privacy = document.getElementById('post-loc-privacy').value;
+            const wrapper = document.getElementById('location-input-wrapper');
+            wrapper.classList.toggle('hidden', privacy === 'private');
+            if (privacy === 'private') document.getElementById('post-location').value = '';
+        }
+
+        function handleCreatePost(e) {
+            e.preventDefault();
+            const user = getCurrentUser();
+            if (!user) return;
+            const title = document.getElementById('post-title').value.trim();
+            const faction = document.getElementById('post-faction').value;
+            const fileInput = document.getElementById('post-image-file');
+            const urlInput = document.getElementById('post-image-url').value.trim();
+            const locPrivacy = document.getElementById('post-loc-privacy').value;
+            const location = document.getElementById('post-location').value.trim();
+            const notes = document.getElementById('post-notes').value.trim();
+            const status = document.getElementById('post-status');
+
+            if (locPrivacy !== 'private' && !location) {
+                status.className = 'status-msg error';
+                status.textContent = 'Enter a shoot location/area or set Location Preference to Private.';
+                return;
+            }
+
+            const finalizeSave = (imageSrc) => {
+                const posts = getCommunityPosts();
+                posts.unshift({
+                    id: 'post-' + Date.now(), title, faction, author: user.username,
+                    image: imageSrc, locPrivacy, location: locPrivacy === 'private' ? '' : location,
+                    notes, createdAt: new Date().toLocaleDateString()
+                });
+                saveCommunityPosts(posts);
+                document.getElementById('post-form').reset();
+                toggleLocationInput();
+                status.className = 'status-msg';
+                status.textContent = 'Published to the Community Gallery!';
+                renderGallery();
+            };
+
+            if (fileInput.files && fileInput.files[0]) {
+                const reader = new FileReader();
+                reader.onload = (evt) => finalizeSave(evt.target.result);
+                reader.readAsDataURL(fileInput.files[0]);
+            } else if (urlInput) {
+                finalizeSave(urlInput);
+            } else {
+                status.className = 'status-msg error';
+                status.textContent = 'Please upload a photo or enter an image URL/filename.';
+            }
+        }
+
+        function deletePost(postId) {
+            saveCommunityPosts(getCommunityPosts().filter(p => p.id !== postId));
+            renderGallery();
+        }
+
+        function filterGallery(filterType, btn) {
+            currentFilter = filterType;
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderGallery();
+        }
+
+        function renderGallery() {
+            const grid = document.getElementById('archive-grid');
+            const currentUser = getCurrentUser();
+            const allPosts = [...getCommunityPosts(), ...DEFAULT_POSTS];
+            document.getElementById('filter-all').textContent = 'All Figures (' + allPosts.length + ')';
+
+            const filtered = allPosts.filter(p => {
+                if (currentFilter === 'autobot') return p.faction === 'autobot';
+                if (currentFilter === 'decepticon') return p.faction === 'decepticon';
+                if (currentFilter === 'has-location') return p.locPrivacy !== 'private' && p.location;
+                return true;
+            });
+
+            grid.innerHTML = '';
+            filtered.forEach(post => {
+                const card = document.createElement('article');
+                card.className = 'archive-card';
+                const isShared = post.locPrivacy !== 'private' && post.location;
+                const locLabel = isShared ? (post.locPrivacy === 'area' ? 'Area: ' : 'Spot: ') + post.location : 'Location Private';
+                const canDelete = currentUser && post.author === currentUser.username && !post.id.startsWith('seed-');
+
+                const fig = document.createElement('figure');
+                const fig = document.createElement('figure');
+                const img = document.createElement('img');
+                img.src = post.image;
+                img.alt = post.title;
+
+                const cap = document.createElement('figcaption');
+                const row = document.createElement('div');
+                row.className = 'badge-row';
+
+                const fb = document.createElement('span');
+                fb.className = 'faction-badge';
+                fb.textContent = post.faction === 'decepticon' ? 'Decepticon' : 'Autobot';
+
+                const lb = document.createElement('span');
+                lb.className = isShared ? 'location-badge' : 'location-badge private';
+                lb.textContent = locLabel;
+                row.append(fb, lb);
+
+                const h3 = document.createElement('h3');
+                h3.textContent = post.title;
+                const meta = document.createElement('span');
+                meta.className = 'author-meta';
+                meta.textContent = 'Posted by ' + post.author + ' • ' + post.createdAt;
+                const p = document.createElement('p');
+                p.textContent = post.notes;
+
+                cap.append(row, h3, meta, p);
+                if (canDelete) {
+                    const del = document.createElement('button');
+                    del.type = 'button';
+                    del.className = 'delete-post-btn';
+                    del.textContent = 'Delete My Post';
+                    del.onclick = () => deletePost(post.id);
+                    cap.appendChild(del);
+                }
+                fig.append(img, cap);
+                card.appendChild(fig);
+                grid.appendChild(card);
+            });
+        }
+
+        updateAuthUI();
+    </script>
 </body>
 </html>
