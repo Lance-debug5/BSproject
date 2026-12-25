@@ -3,62 +3,213 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About | LittleBotsBigplanet</title>
+    <title>About | LittleBotsBigCity</title>
     <link rel="stylesheet" href="styles.css">
+    <style>
+        .about-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 14px;
+            margin: 20px 0;
+        }
+        .stat-box {
+            background: rgba(29, 78, 216, 0.06);
+            border: 1px solid #bfdbfe;
+            border-radius: 10px;
+            padding: 16px;
+            text-align: center;
+        }
+        body.decepticon-mode .stat-box {
+            background: rgba(147, 51, 234, 0.14);
+            border-color: #7e22ce;
+        }
+        .stat-number {
+            display: block;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #1d4ed8;
+        }
+        body.decepticon-mode .stat-number {
+            color: #d8b4fe;
+        }
+        .stat-label {
+            font-size: 0.85rem;
+            opacity: 0.85;
+        }
+        .gear-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 16px;
+            margin-top: 14px;
+        }
+        .gear-card {
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            padding: 18px;
+            background: #f8fafc;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .gear-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+        }
+        body.decepticon-mode .gear-card {
+            background: #1e1b2e;
+            border-color: #6d28d9;
+        }
+        .gear-card h3 {
+            margin-top: 0;
+            color: #1d4ed8;
+            font-size: 1.05rem;
+        }
+        body.decepticon-mode .gear-card h3 {
+            color: #c084fc;
+        }
+        .about-showcase {
+            margin-top: 16px;
+            text-align: center;
+        }
+        .about-showcase img {
+            width: 100%;
+            max-height: 340px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 2px solid #93c5fd;
+        }
+        .about-showcase figcaption {
+            margin-top: 8px;
+            font-size: 0.9rem;
+            font-style: italic;
+            opacity: 0.85;
+        }
+        .cta-banner {
+            margin-top: 24px;
+            padding: 18px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #1d4ed8, #2563eb);
+            color: #ffffff;
+            text-align: center;
+        }
+        body.decepticon-mode .cta-banner {
+            background: linear-gradient(135deg, #581c87, #7e22ce);
+        }
+        .cta-banner a {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 9px 18px;
+            background: #ffffff;
+            color: #1d4ed8;
+            font-weight: bold;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        body.decepticon-mode .cta-banner a {
+            color: #581c87;
+        }
+    </style>
 </head>
 <body>
 
     <nav class="navbar">
-        <div class="nav-brand">LittleBotsBigplanet</div>
+        <div class="nav-brand">LittleBotsBigCity</div>
         <ul class="nav-menu">
             <li><a href="index.html" class="menu-link">Home</a></li>
             <li><a href="about.html" class="menu-link">About</a></li>
             <li><a href="index.html#figure-gallery" class="menu-link">Figure Gallery</a></li>
-            <li><a href="applications.html" class="menu-link">Applications</a></li>
+            <li><a href="applications.html" class="menu-link">Trip Planner</a></li>
             <li><a href="contact.html" class="menu-link">Contact</a></li>
+            <li><a href="mortgage.html" class="menu-link">Mortgage Calc</a></li>
+
+            <li class="dropdown">
+                <a href="index.html#goals" class="menu-link dropbtn">Focus Areas ▾</a>
+                <ul class="dropdown-content">
+                    <li><a href="index.html#figure-gallery">Outdoor Photography</a></li>
+                    <li><a href="applications.html">Trip Planner</a></li>
+                    <li><a href="index.html#goals">Linux &amp; Systems</a></li>
+                </ul>
+            </li>
+
             <li><button id="theme-toggle" class="toggle-btn">Decepticon Mode 👾</button></li>
         </ul>
     </nav>
 
     <div class="container">
         <header>
-            <img src="logo.jpg" alt="LittleBotsBigplanet Logo" class="logo">
-            <h1>About LittleBotsBigplanet</h1>
+            <img src="logo.jpg" alt="LittleBotsBigCity Logo" class="logo">
+            <h1>About LittleBotsBigCity</h1>
+            <p>Where Cybertronian scale meets New York City streets, trails, and code.</p>
         </header>
+
+        <div class="about-stats">
+            <div class="stat-box">
+                <span class="stat-number">NYC</span>
+                <span class="stat-label">Field Locations</span>
+            </div>
+            <div class="stat-box">
+                <span class="stat-number">2</span>
+                <span class="stat-label">Warring Factions</span>
+            </div>
+            <div class="stat-box">
+                <span class="stat-number">CIS</span>
+                <span class="stat-label">Web &amp; Linux Track</span>
+            </div>
+        </div>
 
         <section>
             <h2>The Concept</h2>
-            <p><strong>LittleBotsBigplanet</strong> started from a simple idea: taking detailed, small-scale Transformers and collectible figures out of display cases and photographing them in real-world outdoor environments—parks, moss trails, concrete overpasses, and city skylines—to make them look towering and alive.</p>
+            <p><strong>LittleBotsBigCity</strong> started from a simple idea: taking detailed, small-scale Transformers and collectible figures out of display cases and photographing them in real-world outdoor environments—parks, moss trails, concrete overpasses, and city skylines—to make them look towering and alive.</p>
+
+            <figure class="about-showcase">
+                <img src="OptimusD.jpg" alt="Optimus Prime posed outdoors in natural sunlight">
+                <figcaption>Field Expedition #01 — Using low-angle forced perspective outdoors to give 6-inch figures monumental scale.</figcaption>
+            </figure>
         </section>
 
         <section>
             <h2>About the Creator</h2>
-            <p>My real name is Shane, though I also go by Lance—either works! I am a Computer Information Systems major in my second-to-last semester, balancing web development, JavaScript programming, and Linux coursework with outdoor toy photography around New York.</p>
+            <p>My real name is <strong>Shane</strong>, though I also go by <strong>Lance</strong>—either works! I am a Computer Information Systems major in my second-to-last semester, balancing web development, JavaScript programming, and Linux coursework with outdoor toy photography around New York.</p>
         </section>
 
         <section>
             <h2>Gear &amp; Tech Stack</h2>
-            <p><strong>Photography Setup:</strong> Shot outdoors using natural golden-hour light, low-angle forced perspective, and portable carrying gear to keep accessories organized in the field.</p>
-            <p><strong>Web Development Stack:</strong> Built from scratch with semantic HTML5, responsive CSS3 (featuring custom Autobot/Decepticon theme switching), and vanilla JavaScript DOM applications.</p>
+            <div class="gear-grid">
+                <div class="gear-card">
+                    <h3>📸 Field Photography Setup</h3>
+                    <p>Shot outdoors using natural golden-hour light, low-angle forced perspective, and portable carrying gear to keep accessories organized on location.</p>
+                </div>
+                <div class="gear-card">
+                    <h3>💻 Web Development Stack</h3>
+                    <p>Built from scratch with semantic HTML5, external CSS3 (including custom Autobot/Decepticon theme switching), and interactive vanilla JavaScript apps.</p>
+                </div>
+            </div>
         </section>
+
+        <div class="cta-banner">
+            <h3>Ready to Explore the Expeditions?</h3>
+            <p>Check out the full outdoor figure gallery or test out the Trip Planner calculators.</p>
+            <a href="index.html#figure-gallery">Explore Figure Gallery →</a>
+        </div>
 
         <footer>
             <div class="footer-links">
                 <a href="index.html" class="nav-link">Home</a>
-                <a href="applications.html" class="nav-link">Applications</a>
+                <a href="applications.html" class="nav-link">Trip Planner</a>
                 <a href="contact.html" class="nav-link">Contact</a>
             </div>
-            <p>&copy; 2026 LittleBotsBigplanet. All Rights Reserved.</p>
+            <p>&copy; 2026 LittleBotsBigCity. All Rights Reserved.</p>
         </footer>
     </div>
 
     <script>
         const toggleBtn = document.getElementById('theme-toggle');
-        toggleBtn.addEventListener('click', () => {
-            document.body.classList.toggle('decepticon-mode');
-            toggleBtn.textContent = document.body.classList.contains('decepticon-mode')
-                ? 'Autobot Mode 🛡️' : 'Decepticon Mode 👾';
-        });
+        if (toggleBtn) {
+            toggleBtn.addEventListener('click', () => {
+                document.body.classList.toggle('decepticon-mode');
+                toggleBtn.textContent = document.body.classList.contains('decepticon-mode')
+                    ? 'Autobot Mode 🛡️'
+                    : 'Decepticon Mode 👾';
+            });
+        }
     </script>
 </body>
 </html>
