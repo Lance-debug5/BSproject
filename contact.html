@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>contact | LittleBotsBigCity</title>
+    <title>Contact | LittleBotsBigCity</title>
     <link rel="stylesheet" href="styles.css">
     <style>
         .contact-form {
@@ -19,6 +19,14 @@
             border: 1px solid #93c5fd;
             font-family: inherit;
             font-size: 0.95rem;
+            background: #ffffff;
+            color: #1e293b;
+        }
+        body.decepticon-mode .contact-form input,
+        body.decepticon-mode .contact-form textarea {
+            background: #1e1b2e;
+            color: #f8fafc;
+            border-color: #7e22ce;
         }
         .contact-btn {
             background-color: #1d4ed8;
@@ -29,9 +37,7 @@
             font-weight: bold;
             cursor: pointer;
         }
-        .contact-btn:hover {
-            background-color: #1e40af;
-        }
+        .contact-btn:hover { background-color: #1e40af; }
         body.decepticon-mode .contact-btn { background-color: #7e22ce; }
         body.decepticon-mode .contact-btn:hover { background-color: #6b21a8; }
         .contact-status {
@@ -61,7 +67,7 @@
 </head>
 <body>
 
-       <nav class="navbar">
+    <nav class="navbar">
         <div class="nav-brand">LittleBotsBigCity</div>
         <ul class="nav-menu">
             <li><a href="index.html" class="menu-link">Home</a></li>
@@ -74,26 +80,25 @@
         </ul>
     </nav>
 
-
     <div class="container">
         <header>
             <img src="logo.jpg" alt="LittleBotsBigCity Logo" class="logo">
             <h1>Contact &amp; Collab</h1>
-            <p>Have a question about a figure shoot, outdoor spot, or web project? Reach out below.</p>
+            <p>Have a question about a figure shoot, outdoor spot, or community feature? Reach out below.</p>
         </header>
 
         <section>
             <h2>Direct Info</h2>
             <p><strong>Email:</strong> <a href="mailto:Shane.Rawlins14@login.cuny.edu" class="nav-link">Shane.Rawlins14@login.cuny.edu</a></p>
-            <p><strong>GitHub:</strong> <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="nav-link">github.com</a></p>
+            <p><strong>GitHub:</strong> <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="nav-link">https://github.com</a></p>
         </section>
 
         <section>
             <h2>Send a Message</h2>
             <form id="contact-form" class="contact-form" novalidate>
-                <input type="text" id="sender-name" placeholder="Your Name" required>
+                <input type="text" id="sender-name" placeholder="Your Name or Handle" required>
                 <input type="email" id="sender-email" placeholder="Your Email" required>
-                <textarea id="sender-msg" rows="4" placeholder="Your message or figure shoot idea..." required></textarea>
+                <textarea id="sender-msg" rows="4" placeholder="Your message, collab idea, or NYC shoot-spot suggestion..." required></textarea>
                 <button type="submit" class="contact-btn">Send Transmission</button>
                 <div id="contact-status" class="contact-status"></div>
             </form>
@@ -101,31 +106,27 @@
 
         <section>
             <h2>Transmission Log</h2>
-            <div id="message-log" class="message-log">
-                <p id="empty-log-msg">No transmissions sent yet during this session.</p>
-            </div>
+            <div id="message-log" class="message-log"></div>
         </section>
 
         <footer>
             <div class="footer-links">
                 <a href="index.html" class="nav-link">Home</a>
                 <a href="about.html" class="nav-link">About</a>
-                <a href="applications.html" class="nav-link">Trip Planner</a>
+                <a href="figuregallery.html" class="nav-link">Figure Gallery</a>
+                <a href="tripplanner.html" class="nav-link">Trip Planner</a>
+                <a href="account.html" class="nav-link">My Account</a>
             </div>
             <p>&copy; 2026 LittleBotsBigCity. All Rights Reserved.</p>
         </footer>
     </div>
 
-     <script>
+    <script>
         const toggleBtn = document.getElementById('theme-toggle');
-
-        // 1. Load saved theme immediately when any page opens
         if (localStorage.getItem('siteTheme') === 'decepticon') {
             document.body.classList.add('decepticon-mode');
             if (toggleBtn) toggleBtn.textContent = 'Autobot Mode 🛡️';
         }
-
-        // 2. Save theme choice whenever the button is clicked
         if (toggleBtn) {
             toggleBtn.addEventListener('click', () => {
                 document.body.classList.toggle('decepticon-mode');
@@ -134,8 +135,72 @@
                 toggleBtn.textContent = isDecepticon ? 'Autobot Mode 🛡️' : 'Decepticon Mode 👾';
             });
         }
-    </script>
 
+        const contactForm = document.getElementById('contact-form');
+        const statusEl = document.getElementById('contact-status');
+        const logContainer = document.getElementById('message-log');
+
+        function getMessages() {
+            return JSON.parse(localStorage.getItem('lbbc_messages') || '[]');
+        }
+
+        function renderMessages() {
+            const messages = getMessages();
+            logContainer.innerHTML = '';
+            if (messages.length === 0) {
+                logContainer.innerHTML = '<p>No transmissions logged yet.</p>';
+                return;
+            }
+            messages.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'log-card';
+                const strong = document.createElement('strong');
+                strong.textContent = item.name + ' (' + item.email + ') ';
+                const small = document.createElement('small');
+                small.textContent = '(' + item.time + ')';
+                const p = document.createElement('p');
+                p.style.margin = '6px 0 0';
+                p.textContent = item.msg;
+                card.append(strong, small, p);
+                logContainer.appendChild(card);
+            });
+        }
+
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('sender-name').value.trim();
+            const email = document.getElementById('sender-email').value.trim();
+            const msg = document.getElementById('sender-msg').value.trim();
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            if (name.length < 2) {
+                statusEl.className = 'contact-status error';
+                statusEl.textContent = 'Please enter at least 2 characters for your name.';
+                return;
+            }
+            if (!emailRegex.test(email)) {
+                statusEl.className = 'contact-status error';
+                statusEl.textContent = 'Please enter a valid email address.';
+                return;
+            }
+            if (msg.length < 5) {
+                statusEl.className = 'contact-status error';
+                statusEl.textContent = 'Please enter a message of at least 5 characters.';
+                return;
+            }
+
+            const time = new Date().toLocaleString([], { dateStyle: 'short', timeStyle: 'short' });
+            const messages = getMessages();
+            messages.unshift({ name, email, msg, time });
+            localStorage.setItem('lbbc_messages', JSON.stringify(messages));
+
+            statusEl.className = 'contact-status';
+            statusEl.textContent = 'Thanks, ' + name + '! Your transmission has been saved for LittleBotsBigCity.';
+            contactForm.reset();
+            renderMessages();
+        });
+
+        renderMessages();
+    </script>
 </body>
 </html>
-
