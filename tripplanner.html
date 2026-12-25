@@ -132,61 +132,26 @@
 
     </div>
 
-    <script>
+      <script>
         const toggleBtn = document.getElementById('theme-toggle');
-        toggleBtn.addEventListener('click', () => {
-            document.body.classList.toggle('decepticon-mode');
-            toggleBtn.textContent = document.body.classList.contains('decepticon-mode')
-                ? 'Autobot Mode 🛡️' : 'Decepticon Mode 👾';
-        });
 
-        function calculateExpoTrip() {
-            const rate = parseFloat(document.getElementById('ticket-type').value);
-            const days = parseInt(document.getElementById('expo-days').value, 10) || 1;
-            const qty = parseInt(document.getElementById('ticket-qty').value, 10) || 1;
-            const miles = parseFloat(document.getElementById('trip-miles').value) || 0;
-            const mpg = parseFloat(document.getElementById('car-mpg').value) || 25;
-
-            let ticketCost = rate * days * qty;
-            let discountNote = '';
-            if (days >= 3) {
-                ticketCost *= 0.85;
-                discountNote = ' (15% multi-day discount applied!)';
-            }
-            const travelCost = (miles / mpg) * 3.40;
-            const grandTotal = ticketCost + travelCost;
-
-            document.getElementById('ticket-result').innerHTML =
-                `Passes (${days} day(s) × ${qty}): $${ticketCost.toFixed(2)}${discountNote}<br>` +
-                `Est. Round-Trip Fuel (${miles} mi): $${travelCost.toFixed(2)}<br>` +
-                `Total Convention Budget: $${grandTotal.toFixed(2)}`;
+        // 1. Load saved theme immediately when any page opens
+        if (localStorage.getItem('siteTheme') === 'decepticon') {
+            document.body.classList.add('decepticon-mode');
+            if (toggleBtn) toggleBtn.textContent = 'Autobot Mode 🛡️';
         }
 
-        function calculateMPG() {
-            const miles = parseFloat(document.getElementById('miles').value);
-            const gallons = parseFloat(document.getElementById('gallons').value);
-            const out = document.getElementById('mpg-result');
-            if (!miles || !gallons || gallons <= 0) {
-                out.textContent = 'Please enter valid positive numbers.';
-                return;
-            }
-            out.textContent = 'Expedition Fuel Efficiency: ' + (miles / gallons).toFixed(2) + ' MPG';
-        }
-
-        function validateLocationForm(e) {
-            e.preventDefault();
-            const name = document.getElementById('scout-name').value.trim();
-            const email = document.getElementById('scout-email').value.trim();
-            const spot = document.getElementById('spot-name').value.trim();
-            const out = document.getElementById('form-result');
-
-            if (name.length < 2) { out.textContent = 'Error: Enter at least 2 characters for your name.'; return false; }
-            if (!email.includes('@') || !email.includes('.')) { out.textContent = 'Error: Enter a valid email.'; return false; }
-            if (spot.length < 3) { out.textContent = 'Error: Enter a valid outdoor location.'; return false; }
-            out.textContent = `Success! "${spot}" logged by Scout ${name}.`;
-            return true;
+        // 2. Save theme choice whenever the button is clicked
+        if (toggleBtn) {
+            toggleBtn.addEventListener('click', () => {
+                document.body.classList.toggle('decepticon-mode');
+                const isDecepticon = document.body.classList.contains('decepticon-mode');
+                localStorage.setItem('siteTheme', isDecepticon ? 'decepticon' : 'autobot');
+                toggleBtn.textContent = isDecepticon ? 'Autobot Mode 🛡️' : 'Decepticon Mode 👾';
+            });
         }
     </script>
+
 </body>
 </html>
 
