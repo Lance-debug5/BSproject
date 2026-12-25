@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Account | LittleBotsBigCity</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .panel-box { background: rgba(29, 78, 216, 0.05); border: 1px solid #bfdbfe; border-radius: 10px; padding: 18px; margin-bottom: 22px; }
+        body.decepticon-mode .panel-box { background: rgba(147, 51, 234, 0.12); border-color: #7e22ce; }
+        .acct-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin: 14px 0 18px; }
+        .acct-stat { background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 12px; text-align: center; }
+        body.decepticon-mode .acct-stat { background: #1e1b2e; border-color: #6d28d9; }
+        .acct-stat strong { display: block; font-size: 1.3rem; color: #1d4ed8; }
+        body.decepticon-mode .acct-stat strong { color: #d8b4fe; }
+        .acct-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+        .acct-form .full { grid-column: 1 / -1; }
+        .acct-form label { display: block; font-weight: 600; font-size: 0.88rem; margin-bottom: 4px; }
+        .acct-form input, .acct-form select, .acct-form textarea { width: 100%; box-sizing: border-box; padding: 9px 11px; border: 1px solid #93c5fd; border-radius: 6px; font-family: inherit; font-size: 0.94rem; background: #fff; color: #1e293b; }
+        body.decepticon-mode .acct-form input, body.decepticon-mode .acct-form select, body.decepticon-mode .acct-form textarea { background: #1e1b2e; color: #f8fafc; border-color: #7e22ce; }
+        .btn-primary { background: #1d4ed8; color: #fff; border: none; padding: 10px 16px; border-radius: 6px; font-weight: bold; cursor: pointer; }
+        .btn-primary:hover { background: #1e40af; }
+        body.decepticon-mode .btn-primary { background: #7e22ce; }
+        .btn-outline { background: transparent; color: #1d4ed8; border: 1px solid #1d4ed8; padding: 7px 14px; border-radius: 6px; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-block; }
+        body.decepticon-mode .btn-outline { color: #d8b4fe; border-color: #d8b4fe; }
+        .btn-danger { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; padding: 6px 12px; border-radius: 6px; font-weight: 600; cursor: pointer; }
+        .status-note { margin-top: 8px; font-weight: 600; font-size: 0.9rem; color: #1d4ed8; }
+        .status-note.error { color: #dc2626; }
+        body.decepticon-mode .status-note { color: #d8b4fe; }
+        .uploads-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin-top: 14px; }
+        .upload-card { border: 1px solid #cbd5e1; border-radius: 10px; overflow: hidden; background: #f8fafc; }
+        body.decepticon-mode .upload-card { background: #1e1b2e; border-color: #6d28d9; }
+        .upload-card img { width: 100%; height: 200px; object-fit: cover; display: block; }
+        .upload-body { padding: 14px; }
+        .card-actions { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">LittleBotsBigCity</div>
+        <ul class="nav-menu">
+            <li><a href="index.html" class="menu-link">Home</a></li>
+            <li><a href="about.html" class="menu-link">About</a></li>
+            <li><a href="figuregallery.html" class="menu-link">Figure Gallery</a></li>
+            <li><a href="tripplanner.html" class="menu-link">Trip Planner</a></li>
+            <li><a href="account.html" class="menu-link">My Account</a></li>
+            <li><a href="contact.html" class="menu-link">Contact</a></li>
+            <li><button id="theme-toggle" class="toggle-btn">Decepticon Mode 👾</button></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <header>
+            <img src="logo.jpg" alt="LittleBotsBigCity Logo" class="logo">
+            <h1>Collector Account &amp; Uploads</h1>
+            <p>Manage your profile details, update your faction, and edit or remove your shared figure posts.</p>
+        </header>
+
+        <section id="logged-out-box" class="panel-box">
+            <h2>You Are Not Logged In</h2>
+            <p>Log in or create a collector account on the Figure Gallery page to view and edit your profile and uploads.</p>
+            <a href="figuregallery.html" class="btn-primary" style="text-decoration:none; display:inline-block; margin-top:8px;">Go to Sign Up / Log In →</a>
+        </section>
+
+        <div id="account-dashboard" class="hidden">
+            <section class="panel-box">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+                    <h2 style="margin:0;">Profile Settings — <span id="header-username"></span></h2>
+                    <button type="button" class="btn-outline" onclick="logoutUser()">Log Out</button>
+                </div>
+
+                <div class="acct-stats">
+                    <div class="acct-stat"><strong id="stat-uploads">0</strong><span>Uploaded Figures</span></div>
+                    <div class="acct-stat"><strong id="stat-spots">0</strong><span>Shared Shoot Spots</span></div>
+                    <div class="acct-stat"><strong id="stat-faction">Autobot</strong><span>Faction</span></div>
+                </div>
+
+                <form class="acct-form" onsubmit="saveProfileChanges(event)">
+                    <div>
+                        <label for="edit-username">Collector Username *</label>
+                        <input type="text" id="edit-username" required>
+                    </div>
+                    <div>
+                        <label for="edit-faction">Primary Faction</label>
+                        <select id="edit-faction">
+                            <option value="Autobot">Autobot</option>
+                            <option value="Decepticon">Decepticon</option>
+                            <option value="Neutral">Neutral / Both</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="edit-password">New Password (leave blank to keep current)</label>
+                        <input type="password" id="edit-password" placeholder="Min. 4 characters">
+                    </div>
+                    <div class="full">
+                        <label for="edit-bio">Collector Bio / Favorite Figures</label>
+                        <textarea id="edit-bio" rows="2" placeholder="Tell other collectors what lines you shoot..."></textarea>
+                    </div>
+                    <div class="full">
+                        <button type="submit" class="btn-primary">Save Profile Changes</button>
+                    </div>
+                </form>
+                <div id="profile-status" class="status-note"></div>
+            </section>
+
+            <section id="edit-post-panel" class="panel-box hidden">
+                <h2>Edit Uploaded Post</h2>
+                <form class="acct-form" onsubmit="savePostEdits(event)">
+                    <input type="hidden" id="edit-post-id">
+                    <div>
+                        <label for="edit-post-title">Figure &amp; Shot Title *</label>
+                        <input type="text" id="edit-post-title" required>
+                    </div>
+                    <div>
+                        <label for="edit-post-faction">Faction</label>
+                        <select id="edit-post-faction">
+                            <option value="autobot">Autobot</option>
+                            <option value="decepticon">Decepticon</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="edit-post-privacy">Location Sharing</label>
+                        <select id="edit-post-privacy">
+                            <option value="exact">Share Exact Spot</option>
+                            <option value="area">Share General Area / Borough</option>
+                            <option value="private">Keep Location Private</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="edit-post-location">Shoot Location / Area</label>
+                        <input type="text" id="edit-post-location" placeholder="Park, trail, or borough">
+                    </div>
+                    <div class="full">
+                        <label for="edit-post-notes">Field Notes *</label>
+                        <textarea id="edit-post-notes" rows="3" required></textarea>
+                    </div>
+                    <div class="full" style="display:flex; gap:10px;">
+                        <button type="submit" class="btn-primary">Update Post</button>
+                        <button type="button" class="btn-outline" onclick="cancelPostEdit()">Cancel</button>
+                    </div>
+                </form>
+                <div id="edit-post-status" class="status-note"></div>
+            </section>
+
+            <section>
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+                    <h2 style="margin:0;">My Uploaded Figures</h2>
+                    <a href="figuregallery.html" class="btn-outline">+ Post New Figure</a>
+                </div>
+                <div id="my-uploads-grid" class="uploads-grid"></div>
+            </section>
+        </div>
+
+        <footer>
+            <div class="footer-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="figuregallery.html" class="nav-link">Figure Gallery</a>
+                <a href="tripplanner.html" class="nav-link">Trip Planner</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+            </div>
+            <p>&copy; 2026 LittleBotsBigCity. All Rights Reserved.</p>
+        </footer>
+    </div>
+    <script>
+        const toggleBtn = document.getElementById('theme-toggle');
+        if (localStorage.getItem('siteTheme') === 'decepticon') {
+            document.body.classList.add('decepticon-mode');
+            if (toggleBtn) toggleBtn.textContent = 'Autobot Mode 🛡️';
+        }
+        if (toggleBtn) {
+            toggleBtn.addEventListener('click', () => {
+                document.body.classList.toggle('decepticon-mode');
+                const isDecepticon = document.body.classList.contains('decepticon-mode');
+                localStorage.setItem('siteTheme', isDecepticon ? 'decepticon' : 'autobot');
+                toggleBtn.textContent = isDecepticon ? 'Autobot Mode 🛡️' : 'Decepticon Mode 👾';
+            });
+        }
+
+        const getUsers = () => JSON.parse(localStorage.getItem('lbbc_users') || '[]');
+        const saveUsers = (u) => localStorage.setItem('lbbc_users', JSON.stringify(u));
+        const getCurrentUser = () => JSON.parse(localStorage.getItem('lbbc_current_user') || 'null');
+        const getPosts = () => JSON.parse(localStorage.getItem('lbbc_posts') || '[]');
+        const savePosts = (p) => localStorage.setItem('lbbc_posts', JSON.stringify(p));
+
+        function loadAccountPage() {
+            const sessionUser = getCurrentUser();
+            const loggedOutBox = document.getElementById('logged-out-box');
+            const dashboard = document.getElementById('account-dashboard');
+
+            if (!sessionUser) {
+                loggedOutBox.classList.remove('hidden');
+                dashboard.classList.add('hidden');
+                return;
+            }
+
+            loggedOutBox.classList.add('hidden');
+            dashboard.classList.remove('hidden');
+
+            const fullUser = getUsers().find(u => u.username === sessionUser.username) || sessionUser;
+            document.getElementById('header-username').textContent = fullUser.username;
+            document.getElementById('edit-username').value = fullUser.username;
+            document.getElementById('edit-faction').value = fullUser.faction || 'Autobot';
+            document.getElementById('edit-bio').value = fullUser.bio || '';
+            document.getElementById('stat-faction').textContent = fullUser.faction || 'Autobot';
+
+            renderUserUploads(fullUser.username);
+        }
+
+        function saveProfileChanges(e) {
+            e.preventDefault();
+            const sessionUser = getCurrentUser();
+            if (!sessionUser) return;
+
+            const newUsername = document.getElementById('edit-username').value.trim();
+            const newFaction = document.getElementById('edit-faction').value;
+            const newPass = document.getElementById('edit-password').value;
+            const newBio = document.getElementById('edit-bio').value.trim();
+            const status = document.getElementById('profile-status');
+
+            if (newUsername.length < 3) {
+                status.className = 'status-note error';
+                status.textContent = 'Username must be at least 3 characters.';
+                return;
+            }
+            if (newPass && newPass.length < 4) {
+                status.className = 'status-note error';
+                status.textContent = 'New password must be at least 4 characters.';
+                return;
+            }
+
+            const users = getUsers();
+            if (newUsername.toLowerCase() !== sessionUser.username.toLowerCase() &&
+                users.some(u => u.username.toLowerCase() === newUsername.toLowerCase())) {
+                status.className = 'status-note error';
+                status.textContent = 'That username is already taken.';
+                return;
+            }
+
+            const oldUsername = sessionUser.username;
+            const updatedUsers = users.map(u => {
+                if (u.username === oldUsername) {
+                    return { ...u, username: newUsername, faction: newFaction, bio: newBio, password: newPass ? newPass : u.password };
+                }
+                return u;
+            });
+            saveUsers(updatedUsers);
+
+            if (oldUsername !== newUsername) {
+                savePosts(getPosts().map(p => p.author === oldUsername ? { ...p, author: newUsername } : p));
+            }
+
+            localStorage.setItem('lbbc_current_user', JSON.stringify({ username: newUsername, faction: newFaction }));
+            document.getElementById('edit-password').value = '';
+            status.className = 'status-note';
+            status.textContent = 'Profile updated!';
+            loadAccountPage();
+        }
+
+        function renderUserUploads(username) {
+            const grid = document.getElementById('my-uploads-grid');
+            const myPosts = getPosts().filter(p => p.author === username);
+
+            document.getElementById('stat-uploads').textContent = myPosts.length;
+            document.getElementById('stat-spots').textContent = myPosts.filter(p => p.locPrivacy !== 'private' && p.location).length;
+
+            grid.innerHTML = '';
+            if (myPosts.length === 0) {
+                grid.innerHTML = '<p>You haven\'t uploaded any figures yet. Click "+ Post New Figure" above to share your first shot!</p>';
+                return;
+            }
+
+            myPosts.forEach(post => {
+                const card = document.createElement('article');
+                card.className = 'upload-card';
+
+                const img = document.createElement('img');
+                img.src = post.image;
+                img.alt = post.title;
+
+                const body = document.createElement('div');
+                body.className = 'upload-body';
+
+                const h3 = document.createElement('h3');
+                h3.style.margin = '0 0 6px';
+                h3.textContent = post.title;
+
+                const locText = (post.locPrivacy !== 'private' && post.location) ? 'Location: ' + post.location : 'Location: Private';
+                const meta = document.createElement('small');
+                meta.style.display = 'block';
+                meta.style.marginBottom = '8px';
+                meta.textContent = (post.faction === 'decepticon' ? 'Decepticon' : 'Autobot') + ' • ' + locText;
+
+                const p = document.createElement('p');
+                p.style.margin = '0';
+                p.textContent = post.notes;
+
+                const actions = document.createElement('div');
+                actions.className = 'card-actions';
+
+                const editBtn = document.createElement('button');
+                editBtn.type = 'button';
+                editBtn.className = 'btn-outline';
+                editBtn.textContent = 'Edit Post';
+                editBtn.onclick = () => openEditPost(post.id);
+
+                const delBtn = document.createElement('button');
+                delBtn.type = 'button';
+                delBtn.className = 'btn-danger';
+                delBtn.textContent = 'Delete';
+                delBtn.onclick = () => deleteUserPost(post.id);
+
+                actions.append(editBtn, delBtn);
+                body.append(h3, meta, p, actions);
+                card.append(img, body);
+                grid.appendChild(card);
+            });
+        }
+
+        function openEditPost(postId) {
+            const post = getPosts().find(p => p.id === postId);
+            if (!post) return;
+            document.getElementById('edit-post-id').value = post.id;
+            document.getElementById('edit-post-title').value = post.title;
+            document.getElementById('edit-post-faction').value = post.faction;
+            document.getElementById('edit-post-privacy').value = post.locPrivacy || 'private';
+            document.getElementById('edit-post-location').value = post.location || '';
+            document.getElementById('edit-post-notes').value = post.notes;
+            document.getElementById('edit-post-status').textContent = '';
+            const panel = document.getElementById('edit-post-panel');
+            panel.classList.remove('hidden');
+            panel.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function cancelPostEdit() {
+            document.getElementById('edit-post-panel').classList.add('hidden');
+        }
+
+        function savePostEdits(e) {
+            e.preventDefault();
+            const id = document.getElementById('edit-post-id').value;
+            const title = document.getElementById('edit-post-title').value.trim();
+            const faction = document.getElementById('edit-post-faction').value;
+            const locPrivacy = document.getElementById('edit-post-privacy').value;
+            const location = document.getElementById('edit-post-location').value.trim();
+            const notes = document.getElementById('edit-post-notes').value.trim();
+            const status = document.getElementById('edit-post-status');
+
+            if (locPrivacy !== 'private' && !location) {
+                status.className = 'status-note error';
+                status.textContent = 'Please enter a shoot location or set Location Sharing to Private.';
+                return;
+            }
+
+            savePosts(getPosts().map(p => p.id === id ? { ...p, title, faction, locPrivacy, location: locPrivacy === 'private' ? '' : location, notes } : p));
+            cancelPostEdit();
+            loadAccountPage();
+        }
+
+        function deleteUserPost(postId) {
+            savePosts(getPosts().filter(p => p.id !== postId));
+            loadAccountPage();
+        }
+
+        function logoutUser() {
+            localStorage.removeItem('lbbc_current_user');
+            loadAccountPage();
+        }
+
+        loadAccountPage();
+    </script>
+</body>
+</html>
