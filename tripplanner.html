@@ -3,56 +3,44 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Trip Planner | LittleBotsBigCity</title>
+    <title>Trip Planner &amp; Field Tools | LittleBotsBigCity</title>
     <link rel="stylesheet" href="styles.css">
-        <style>
-        section {
-            margin-bottom: 28px;
+    <style>
+        .app-card { margin-bottom: 28px; }
+        .app-form label { display: block; font-weight: 600; margin-top: 10px; margin-bottom: 4px; font-size: 0.92rem; }
+        .app-form input, .app-form select {
+            width: 100%; max-width: 400px; padding: 9px 12px; border: 1px solid #93c5fd;
+            border-radius: 6px; font-family: inherit; font-size: 0.95rem; display: block;
+            margin-bottom: 8px; background: #ffffff; color: #1e293b; box-sizing: border-box;
         }
-        section label {
-            display: block;
-            font-weight: 600;
-            margin-top: 10px;
-            margin-bottom: 4px;
-            font-size: 0.92rem;
+        body.decepticon-mode .app-form input, body.decepticon-mode .app-form select {
+            background: #1e1b2e; color: #f8fafc; border-color: #7e22ce;
         }
-        section input,
-        section select {
-            width: 100%;
-            max-width: 360px;
-            padding: 9px 12px;
-            border: 1px solid #93c5fd;
-            border-radius: 6px;
-            font-family: inherit;
-            font-size: 0.95rem;
-            display: block;
-            margin-bottom: 8px;
+        .app-btn {
+            margin-top: 8px; background: #1d4ed8; color: #ffffff; border: none;
+            padding: 10px 18px; border-radius: 6px; font-weight: bold; cursor: pointer;
         }
-        section button {
-            margin-top: 8px;
-            background-color: #1d4ed8;
-            color: #ffffff;
-            border: none;
-            padding: 10px 18px;
-            border-radius: 6px;
-            font-weight: bold;
-            cursor: pointer;
+        .app-btn:hover { background: #1e40af; }
+        body.decepticon-mode .app-btn { background: #7e22ce; }
+        body.decepticon-mode .app-btn:hover { background: #6b21a8; }
+        .app-result {
+            margin-top: 12px; padding: 12px 14px; border-left: 4px solid #1d4ed8;
+            background: rgba(29, 78, 216, 0.08); border-radius: 4px; font-weight: 600; line-height: 1.55;
         }
-        section button:hover {
-            background-color: #1e40af;
+        .app-result:empty { display: none; }
+        body.decepticon-mode .app-result {
+            border-left-color: #9333ea; background: rgba(147, 51, 234, 0.16); color: #f3e8ff;
         }
-        body.decepticon-mode section button {
-            background-color: #7e22ce;
+        .map-link {
+            display: inline-block; margin-top: 8px; padding: 6px 12px; background: #1d4ed8;
+            color: #fff; text-decoration: none; border-radius: 5px; font-size: 0.88rem;
         }
-        body.decepticon-mode section button:hover {
-            background-color: #6b21a8;
-        }
+        body.decepticon-mode .map-link { background: #7e22ce; }
     </style>
-
 </head>
 <body>
 
-      <nav class="navbar">
+    <nav class="navbar">
         <div class="nav-brand">LittleBotsBigCity</div>
         <ul class="nav-menu">
             <li><a href="index.html" class="menu-link">Home</a></li>
@@ -68,14 +56,40 @@
     <div class="container">
         <header>
             <img src="logo.jpg" alt="LittleBotsBigCity Logo" class="logo">
-            <h1>Trip Planner</h1>
-            <p>Interactive JavaScript travel and shoot planners built during my CIS coursework, integrated into LittleBotsBigCity.</p>
+            <h1>Community Shoot-Spot &amp; Trip Planner</h1>
+            <p>Pick any shared location from the Community Figure Gallery to plan your photo expedition, or budget for upcoming toy expos.</p>
         </header>
 
-
-        <!-- APP 1: Multi-Day Toy Expo Ticket & Travel Estimator -->
+        <!-- APP 1: Plan a Trip to a Posted Community Shoot Spot -->
         <section class="app-card">
-            <h2>1. Toy Expo Multi-Day Ticket &amp; Travel Estimator</h2>
+            <h2>1. Plan a Trip to a Community Shoot Spot</h2>
+            <p>Select a park, trail, or area shared by a collector in the Figure Gallery (or enter your own destination).</p>
+            <div class="app-form">
+                <label for="spot-select">Choose a Posted Community Location</label>
+                <select id="spot-select" onchange="handleSpotSelectChange()"></select>
+
+                <div id="custom-spot-box" style="display:none;">
+                    <label for="custom-spot-input">Custom Destination Name</label>
+                    <input type="text" id="custom-spot-input" placeholder="e.g., Central Park Ramble, NY">
+                </div>
+
+                <label for="spot-miles">Estimated Round-Trip Distance (Miles)</label>
+                <input type="number" id="spot-miles" min="0" value="18">
+
+                <label for="spot-mpg">Vehicle Fuel Efficiency (MPG)</label>
+                <input type="number" id="spot-mpg" min="1" value="28">
+
+                <label for="spot-transit">Or Transit / Parking &amp; Snacks Budget ($)</label>
+                <input type="number" id="spot-transit" min="0" value="10">
+
+                <button type="button" class="app-btn" onclick="planSpotExpedition()">Build Shoot Expedition Plan</button>
+                <div id="spot-plan-result" class="app-result"></div>
+            </div>
+        </section>
+
+        <!-- APP 2: Multi-Day Toy Expo Ticket & Travel Estimator -->
+        <section class="app-card">
+            <h2>2. Toy Expo Multi-Day Ticket &amp; Travel Estimator</h2>
             <p>Estimate the total cost to attend a collector convention for X days, including passes and round-trip travel.</p>
             <div class="app-form">
                 <label for="ticket-type">Pass Tier (Per Day)</label>
@@ -89,59 +103,44 @@
                 <input type="number" id="ticket-qty" min="1" value="1">
                 <label for="trip-miles">Round-Trip Travel Distance (Miles)</label>
                 <input type="number" id="trip-miles" min="0" value="60">
-                <label for="car-mpg">Vehicle MPG &amp; Gas Price ($3.40/gal default)</label>
+                <label for="car-mpg">Vehicle MPG ($3.40/gal default)</label>
                 <input type="number" id="car-mpg" min="1" value="28">
-                <button class="app-btn" onclick="calculateExpoTrip()">Calculate Total Expo &amp; Travel Cost</button>
+                <button type="button" class="app-btn" onclick="calculateExpoTrip()">Calculate Total Expo &amp; Travel Cost</button>
                 <div id="ticket-result" class="app-result"></div>
             </div>
         </section>
 
-        <!-- APP 2: Expedition MPG Calculator -->
+        <!-- APP 3: Expedition MPG Calculator -->
         <section class="app-card">
-            <h2>2. Outdoor Shoot MPG Calculator</h2>
+            <h2>3. Outdoor Shoot MPG Calculator</h2>
             <p>Calculate your vehicle's fuel efficiency after driving out to parks and trails for figure shoots.</p>
             <div class="app-form">
-                <input type="number" id="miles" placeholder="Miles Driven (e.g., 120)">
-                <input type="number" id="gallons" placeholder="Gallons Used (e.g., 4.5)">
-                <button class="app-btn" onclick="calculateMPG()">Calculate MPG</button>
+                <label for="miles">Miles Driven</label>
+                <input type="number" id="miles" min="0.1" step="any" placeholder="e.g., 120">
+                <label for="gallons">Gallons Used</label>
+                <input type="number" id="gallons" min="0.1" step="any" placeholder="e.g., 4.5">
+                <button type="button" class="app-btn" onclick="calculateMPG()">Calculate MPG</button>
                 <div id="mpg-result" class="app-result"></div>
             </div>
         </section>
 
-        <!-- APP 3: Form Validation App -->
-        <section class="app-card">
-            <h2>3. Outdoor Shoot Location Validator</h2>
-            <p>Submit a recommended park or scenic spot for a future figure shoot with JavaScript validation.</p>
-            <form class="app-form" onsubmit="return validateLocationForm(event)">
-                <input type="text" id="scout-name" placeholder="Your Name or Handle">
-                <input type="text" id="scout-email" placeholder="Your Email Address">
-                <input type="text" id="spot-name" placeholder="Recommended Outdoor Spot">
-                <button type="submit" class="app-btn">Validate &amp; Submit Spot</button>
-                <div id="form-result" class="app-result"></div>
-            </form>
-        </section>
-
-                <footer>
+        <footer>
             <div class="footer-links">
                 <a href="index.html" class="nav-link">Home</a>
                 <a href="about.html" class="nav-link">About</a>
+                <a href="figuregallery.html" class="nav-link">Figure Gallery</a>
+                <a href="account.html" class="nav-link">My Account</a>
                 <a href="contact.html" class="nav-link">Contact</a>
             </div>
             <p>&copy; 2026 LittleBotsBigCity. All Rights Reserved.</p>
         </footer>
-
     </div>
-
-      <script>
+    <script>
         const toggleBtn = document.getElementById('theme-toggle');
-
-        // 1. Load saved theme immediately when any page opens
         if (localStorage.getItem('siteTheme') === 'decepticon') {
             document.body.classList.add('decepticon-mode');
             if (toggleBtn) toggleBtn.textContent = 'Autobot Mode 🛡️';
         }
-
-        // 2. Save theme choice whenever the button is clicked
         if (toggleBtn) {
             toggleBtn.addEventListener('click', () => {
                 document.body.classList.toggle('decepticon-mode');
@@ -150,8 +149,111 @@
                 toggleBtn.textContent = isDecepticon ? 'Autobot Mode 🛡️' : 'Decepticon Mode 👾';
             });
         }
-    </script>
 
+        // Load posted community locations from Figure Gallery + featured spots
+        function populatePostedSpots() {
+            const select = document.getElementById('spot-select');
+            const featuredSpots = [
+                { location: 'Pelham Bay Park, Bronx, NY', title: 'Jazz — A Sunny Day Out', author: 'Shane (Founder)' },
+                { location: 'Bronx Trails, NY', title: 'Optimus Prime — Field Recon', author: 'Shane (Founder)' },
+                { location: 'NYC Highway Overlook', title: 'Jazz — Overpass Lookout', author: 'Shane (Founder)' }
+            ];
+
+            const userPosts = JSON.parse(localStorage.getItem('lbbc_posts') || '[]')
+                .filter(p => p.locPrivacy !== 'private' && p.location)
+                .map(p => ({ location: p.location, title: p.title, author: p.author }));
+
+            const combined = [...userPosts, ...featuredSpots];
+            select.innerHTML = '';
+
+            combined.forEach(item => {
+                const opt = document.createElement('option');
+                opt.value = item.location;
+                opt.textContent = `📍 ${item.location} (${item.title} — by ${item.author})`;
+                select.appendChild(opt);
+            });
+
+            const customOpt = document.createElement('option');
+            customOpt.value = '__custom__';
+            customOpt.textContent = '✏️ Enter a Custom Destination...';
+            select.appendChild(customOpt);
+        }
+
+        function handleSpotSelectChange() {
+            const select = document.getElementById('spot-select');
+            const customBox = document.getElementById('custom-spot-box');
+            customBox.style.display = select.value === '__custom__' ? 'block' : 'none';
+        }
+
+        function planSpotExpedition() {
+            const select = document.getElementById('spot-select');
+            let destination = select.value;
+            if (destination === '__custom__') {
+                destination = document.getElementById('custom-spot-input').value.trim();
+            }
+
+            const miles = parseFloat(document.getElementById('spot-miles').value) || 0;
+            const mpg = parseFloat(document.getElementById('spot-mpg').value) || 28;
+            const extraBudget = parseFloat(document.getElementById('spot-transit').value) || 0;
+            const out = document.getElementById('spot-plan-result');
+
+            if (!destination) {
+                out.textContent = 'Please select a posted location or enter a custom destination.';
+                return;
+            }
+
+            const fuelCost = (miles / mpg) * 3.40;
+            const totalCost = fuelCost + extraBudget;
+            const mapsUrl = 'https://google.com' + encodeURIComponent(destination);
+
+            out.innerHTML =
+                `Destination: ${escapeHTML(destination)}<br>` +
+                `Est. Round-Trip Fuel (${miles} mi @ ${mpg} MPG): $${fuelCost.toFixed(2)}<br>` +
+                `Transit / Parking / Gear Extras: $${extraBudget.toFixed(2)}<br>` +
+                `Total Shoot Expedition Budget: $${totalCost.toFixed(2)}<br>` +
+                `<a href="${mapsUrl}" target="_blank" rel="noopener noreferrer" class="map-link">Open Spot in Google Maps ↗</a>`;
+        }
+
+        function calculateExpoTrip() {
+            const rate = parseFloat(document.getElementById('ticket-type').value);
+            const days = parseInt(document.getElementById('expo-days').value, 10) || 1;
+            const qty = parseInt(document.getElementById('ticket-qty').value, 10) || 1;
+            const miles = parseFloat(document.getElementById('trip-miles').value) || 0;
+            const mpg = parseFloat(document.getElementById('car-mpg').value) || 25;
+
+            let ticketCost = rate * days * qty;
+            let discountNote = '';
+            if (days >= 3) {
+                ticketCost *= 0.85;
+                discountNote = ' (15% multi-day discount applied!)';
+            }
+            const travelCost = (miles / mpg) * 3.40;
+            const grandTotal = ticketCost + travelCost;
+
+            document.getElementById('ticket-result').innerHTML =
+                `Passes (${days} day(s) × ${qty}): $${ticketCost.toFixed(2)}${discountNote}<br>` +
+                `Est. Round-Trip Fuel (${miles} mi): $${travelCost.toFixed(2)}<br>` +
+                `Total Convention Budget: $${grandTotal.toFixed(2)}`;
+        }
+
+        function calculateMPG() {
+            const miles = parseFloat(document.getElementById('miles').value);
+            const gallons = parseFloat(document.getElementById('gallons').value);
+            const out = document.getElementById('mpg-result');
+            if (!miles || !gallons || miles <= 0 || gallons <= 0) {
+                out.textContent = 'Please enter valid positive numbers for miles and gallons.';
+                return;
+            }
+            out.textContent = 'Expedition Fuel Efficiency: ' + (miles / gallons).toFixed(2) + ' MPG';
+        }
+
+        function escapeHTML(str) {
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+        populatePostedSpots();
+    </script>
 </body>
 </html>
-
