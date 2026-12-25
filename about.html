@@ -191,16 +191,25 @@
         </footer>
     </div>
 
-    <script>
+      <script>
         const toggleBtn = document.getElementById('theme-toggle');
+
+        // 1. Load saved theme immediately when any page opens
+        if (localStorage.getItem('siteTheme') === 'decepticon') {
+            document.body.classList.add('decepticon-mode');
+            if (toggleBtn) toggleBtn.textContent = 'Autobot Mode 🛡️';
+        }
+
+        // 2. Save theme choice whenever the button is clicked
         if (toggleBtn) {
             toggleBtn.addEventListener('click', () => {
                 document.body.classList.toggle('decepticon-mode');
-                toggleBtn.textContent = document.body.classList.contains('decepticon-mode')
-                    ? 'Autobot Mode 🛡️'
-                    : 'Decepticon Mode 👾';
+                const isDecepticon = document.body.classList.contains('decepticon-mode');
+                localStorage.setItem('siteTheme', isDecepticon ? 'decepticon' : 'autobot');
+                toggleBtn.textContent = isDecepticon ? 'Autobot Mode 🛡️' : 'Decepticon Mode 👾';
             });
         }
     </script>
+
 </body>
 </html>
