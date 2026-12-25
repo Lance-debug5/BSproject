@@ -3,54 +3,41 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Trip Planner| LittleBotsBigplanet</title>
+    <title>Trip Planner &amp; Field Tools | LittleBotsBigCity</title>
     <link rel="stylesheet" href="styles.css">
-    <style>
-        .app-card {
-            background: rgba(37, 99, 235, 0.05);
-            border: 1px solid #93c5fd;
-            border-radius: 10px;
-            padding: 20px;
-            margin-bottom: 25px;
-        }
-        body.decepticon-mode .app-card {
-            background: rgba(126, 34, 206, 0.12);
-            border-color: #6b21a8;
-        }
-        .app-form {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            max-width: 440px;
-            margin-top: 12px;
-        }
-        .app-form label { font-weight: 600; font-size: 0.9rem; }
-        .app-form input, .app-form select {
-            padding: 10px;
-            border-radius: 6px;
-            border: 1px solid #93c5fd;
-            font-size: 0.95rem;
-        }
-        .app-btn {
-            background-color: #1d4ed8;
-            color: #ffffff;
-            border: none;
-            padding: 11px 16px;
-            border-radius: 6px;
-            font-weight: bold;
-            cursor: pointer;
-            margin-top: 4px;
-        }
-        body.decepticon-mode .app-btn { background-color: #7e22ce; }
-        .app-result {
-            margin-top: 12px;
-            font-weight: bold;
-            color: #1d4ed8;
-            line-height: 1.5;
-        }
-        body.decepticon-mode .app-result { color: #d8b4fe; }
-    </style>
 </head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-brand">LittleBotsBigCity</div>
+        <ul class="nav-menu">
+            <li><a href="index.html" class="menu-link">Home</a></li>
+            <li><a href="about.html" class="menu-link">About</a></li>
+            <li><a href="index.html#figure-gallery" class="menu-link">Figure Gallery</a></li>
+            <li><a href="tripplanner.html" class="menu-link">Trip Planner</a></li>
+            <li><a href="contact.html" class="menu-link">Contact</a></li>
+            <li><a href="Mortgage.html" class="menu-link">Mortgage Calc</a></li>
+
+            <li class="dropdown">
+                <a href="index.html#goals" class="menu-link dropbtn">Focus Areas ▾</a>
+                <ul class="dropdown-content">
+                    <li><a href="index.html#figure-gallery">Outdoor Photography</a></li>
+                    <li><a href="tripplanner.html">Trip Planner</a></li>
+                    <li><a href="index.html#goals">Linux &amp; Systems</a></li>
+                </ul>
+            </li>
+
+            <li><button id="theme-toggle" class="toggle-btn">Decepticon Mode 👾</button></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <header>
+            <img src="logo.jpg" alt="LittleBotsBigCity Logo" class="logo">
+            <h1>Trip Planner &amp; Field Tools</h1>
+            <p>Interactive JavaScript travel and shoot planners built during my CIS coursework, integrated into LittleBotsBigCity.</p>
+        </header>
+
 <body>
 
       <nav class="navbar">
@@ -131,14 +118,15 @@
             </form>
         </section>
 
-        <footer>
+                <footer>
             <div class="footer-links">
                 <a href="index.html" class="nav-link">Home</a>
-                <a href="applications.html" class="nav-link">Applications</a>
-                <a href="mailto:Shane.Rawlins14@login.cuny.edu" class="nav-link">Contact Email</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="contact.html" class="nav-link">Contact</a>
             </div>
-            <p>&copy; 2026 LittleBotsBigplanet. All Rights Reserved.</p>
+            <p>&copy; 2026 LittleBotsBigCity. All Rights Reserved.</p>
         </footer>
+
     </div>
 
     <script>
