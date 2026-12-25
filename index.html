@@ -3,8 +3,82 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LittleBotsBigCity | Transformers Exploring the Big Apple</title>
+    <title>Contact | LittleBotsBigCity</title>
     <link rel="stylesheet" href="styles.css">
+    <style>
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-top: 15px;
+        }
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .form-group label {
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            padding: 10px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 1rem;
+            background: #ffffff;
+            color: #1e293b;
+        }
+        body.decepticon-mode .form-group input,
+        body.decepticon-mode .form-group select,
+        body.decepticon-mode .form-group textarea {
+            background: #1e1b2e;
+            color: #f8fafc;
+            border-color: #6d28d9;
+        }
+        .submit-btn {
+            background-color: #1d4ed8;
+            color: #ffffff;
+            border: none;
+            padding: 12px 18px;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+        .submit-btn:hover {
+            background-color: #1e40af;
+        }
+        body.decepticon-mode .submit-btn {
+            background-color: #7c3aed;
+        }
+        body.decepticon-mode .submit-btn:hover {
+            background-color: #6d28d9;
+        }
+        .form-feedback {
+            margin-top: 16px;
+            padding: 14px;
+            border-radius: 8px;
+            display: none;
+            line-height: 1.5;
+        }
+        .form-feedback.error {
+            display: block;
+            background-color: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #f87171;
+        }
+        .form-feedback.success {
+            display: block;
+            background-color: #dcfce7;
+            color: #166534;
+            border: 1px solid #4ade80;
+        }
+    </style>
 </head>
 <body>
 
@@ -13,17 +87,17 @@
         <ul class="nav-menu">
             <li><a href="index.html" class="menu-link">Home</a></li>
             <li><a href="about.html" class="menu-link">About</a></li>
-            <li><a href="#figure-gallery" class="menu-link">Figure Gallery</a></li>
-            <li><a href="applications.html" class="menu-link">Applications</a></li>
+            <li><a href="index.html#figure-gallery" class="menu-link">Figure Gallery</a></li>
+            <li><a href="applications.html" class="menu-link">Trip Planner</a></li>
             <li><a href="contact.html" class="menu-link">Contact</a></li>
             <li><a href="mortgage.html" class="menu-link">Mortgage Calc</a></li>
 
             <li class="dropdown">
-                <a href="#goals" class="menu-link dropbtn">Focus Areas ▾</a>
+                <a href="index.html#goals" class="menu-link dropbtn">Focus Areas ▾</a>
                 <ul class="dropdown-content">
-                    <li><a href="#figure-gallery">Outdoor Photography</a></li>
-                    <li><a href="applications.html">JavaScript Apps</a></li>
-                    <li><a href="#goals">Linux &amp; Systems</a></li>
+                    <li><a href="index.html#figure-gallery">Outdoor Photography</a></li>
+                    <li><a href="applications.html">Trip Planner</a></li>
+                    <li><a href="index.html#goals">Linux &amp; Systems</a></li>
                 </ul>
             </li>
 
@@ -34,126 +108,113 @@
     <div class="container">
         <header>
             <img src="logo.jpg" alt="LittleBotsBigCity Logo" class="logo">
-            <h1>LittleBotsBigCity</h1>
+            <h1>Contact LittleBotsBigCity</h1>
         </header>
 
-        <section id="welcome">
-            <h2>Welcome</h2>
-            <p>Welcome to LittleBotsBigCity! This is where small figures meet the Big Apple.</p>
-        </section>
+        <section id="contact-section">
+            <h2>Send a Transmission</h2>
+            <p>Have a question about my Transformers outdoor photography, NYC shoot spots, or CIS web projects? Drop a message below.</p>
 
-        <section id="bio">
-            <h2>A lil about me</h2>
-            <p>My real name is Shane, though I also go by Lance—either works! I'm a Computer Information Systems major in my second-to-last semester. When I'm not coding or exploring what's next after graduation, I take my Transformers figures out into parks, trails, and cityscapes to blend the two worlds.</p>
-        </section>
-
-        <section id="goals">
-            <h2>Goals</h2>
-            <p>I'm aiming to grow LittleBotsBigCity as both an outdoor figure photography archive and a showcase for my programming and web development skills using JavaScript, HTML/CSS, and Linux.</p>
-        </section>
-     
-        <section id="figure-gallery">
-            <h2>Outdoor Figure Expeditions</h2>
-            <p class="portfolio-desc">Hover over any shot to inspect the figure and field notes, or click a card to open its dedicated figure page.</p>
-
-            <div class="figure-grid">
-                <a href="figure-optimus.html" class="figure-card">
-                    <figure>
-                        <img src="OptimusD.jpg" alt="Optimus Prime Outdoor Shot">
-                        <figcaption class="figure-caption">Optimus Prime — Field Recon</figcaption>
-                    </figure>
-                    <div class="figure-overlay">
-                        <span class="faction-tag">Autobot • Commander</span>
-                        <h3>Optimus Prime — Field Recon</h3>
-                        <p>Captured outdoors with natural lighting and forced perspective.</p>
-                        <span class="read-more">Click to view figure profile →</span>
-                    </div>
-                </a>
-
-                <a href="figure-jazz.html" class="figure-card">
-                    <figure>
-                        <img src="Jazz.png" alt="Autobot Jazz Sunny Day Shot">
-                        <figcaption class="figure-caption">Jazz — A Sunny Day Out</figcaption>
-                    </figure>
-                    <div class="figure-overlay">
-                        <span class="faction-tag">Autobot • Special Ops</span>
-                        <h3>Jazz — A Sunny Day Out</h3>
-                        <p>Shot in bright afternoon sunlight highlighting crisp white and blue paint apps.</p>
-                        <span class="read-more">Click to view figure profile →</span>
-                    </div>
-                </a>
-
-                <a href="figure-jazz-overpass.html" class="figure-card">
-                    <figure>
-                        <img src="JazzAt.jpg" alt="Jazz Overpass Lookout Shot">
-                        <figcaption class="figure-caption">Jazz — Overpass Lookout</figcaption>
-                    </figure>
-                    <div class="figure-overlay">
-                        <span class="faction-tag">Autobot • Highway Watch</span>
-                        <h3>Jazz — Overpass Lookout</h3>
-                        <p>Perched high above the highway watching traffic roll by below.</p>
-                        <span class="read-more">Click to view figure profile →</span>
-                    </div>
-                </a>
-
-                <a href="figure-shockwave.html" class="figure-card">
-                    <figure>
-                        <img src="ShockWave.png" alt="Decepticon Shockwave Outdoor Shot">
-                        <figcaption class="figure-caption">Shockwave — Sector Scan</figcaption>
-                    </figure>
-                    <div class="figure-overlay">
-                        <span class="faction-tag">Decepticon • Scientific Ops</span>
-                        <h3>Shockwave — Sector Scan</h3>
-                        <p>Decepticon field deployment captured in full Cybertronian purple.</p>
-                        <span class="read-more">Click to view figure profile →</span>
-                    </div>
-                </a>
-            </div>
-        </section>
-
-        <section id="gallery">
-            <h2>Featured Reel</h2>
-            <p class="portfolio-desc">Auto-playing highlight reel from recent outdoor shoots.</p>
-
-            <div class="slideshow-container">
-                <div class="slide fade">
-                    <img src="OptimusD.jpg" alt="Optimus Prime Outdoor Shot" class="showcase-image">
-                    <div class="caption">01 / 04 — Optimus Prime Field Recon</div>
+            <form id="contactForm" class="contact-form" novalidate>
+                <div class="form-group">
+                    <label for="senderName">Your Name *</label>
+                    <input type="text" id="senderName" name="senderName" placeholder="e.g., Alex Rivera" required>
                 </div>
 
-                <div class="slide fade">
-                    <img src="Jazz.png" alt="Jazz Sunny Day Shot" class="showcase-image">
-                    <div class="caption">02 / 04 — A Sunny Day with Jazz</div>
+                <div class="form-group">
+                    <label for="senderEmail">Email Address *</label>
+                    <input type="email" id="senderEmail" name="senderEmail" placeholder="e.g., alex@example.com" required>
                 </div>
 
-                <div class="slide fade">
-                    <img src="JazzAt.jpg" alt="Jazz Overpass Lookout" class="showcase-image">
-                    <div class="caption">03 / 04 — Jazz on Overpass Lookout</div>
+                <div class="form-group">
+                    <label for="inquiryTopic">Inquiry Topic *</label>
+                    <select id="inquiryTopic" name="inquiryTopic">
+                        <option value="Figure Photography">Outdoor Figure Photography</option>
+                        <option value="JavaScript & Web Dev">JavaScript &amp; Web Development</option>
+                        <option value="Trip Planner / Apps">Trip Planner / Course Apps</option>
+                        <option value="General Message">General Message</option>
+                    </select>
                 </div>
 
-                <div class="slide fade">
-                    <img src="ShockWave.png" alt="Shockwave Outdoor Shot" class="showcase-image">
-                    <div class="caption">04 / 04 — Shockwave Sector Scan</div>
+                <div class="form-group">
+                    <label for="messageText">Message *</label>
+                    <textarea id="messageText" name="messageText" rows="5" placeholder="Write your message here..." required></textarea>
                 </div>
 
-                <button class="prev" onclick="changeSlide(-1)" aria-label="Previous Image">❮</button>
-                <button class="next" onclick="changeSlide(1)" aria-label="Next Image">❯</button>
-            </div>
+                <button type="submit" class="submit-btn">Transmit Message</button>
+            </form>
 
-            <div class="thumbnails">
-                <img class="thumb" src="OptimusD.jpg" onclick="goToSlide(0)" alt="Preview 1">
-                <img class="thumb" src="Jazz.png" onclick="goToSlide(1)" alt="Preview 2">
-                <img class="thumb" src="JazzAt.jpg" onclick="goToSlide(2)" alt="Preview 3">
-                <img class="thumb" src="ShockWave.png" onclick="goToSlide(3)" alt="Preview 4">
-            </div>
+            <div id="formFeedback" class="form-feedback" role="alert"></div>
         </section>
 
         <footer>
             <div class="footer-links">
-                <a href="https://github.com" target="_blank" class="nav-link">GitHub</a>
-                <a href="#welcome" class="nav-link">Top of Page</a>
-                <a href="mailto:Shane.Rawlins14@login.cuny.edu" class="nav-link">Contact Email</a>
+                <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="nav-link">GitHub</a>
+                <a href="index.html" class="nav-link">Back to Home</a>
+                <a href="mailto:Shane.Rawlins14@login.cuny.edu" class="nav-link">Direct Email</a>
             </div>
             <p>&copy; 2026 LittleBotsBigCity. All Rights Reserved.</p>
         </footer>
     </div>
+
+    <script>
+        const toggleBtn = document.getElementById('theme-toggle');
+        if (toggleBtn) {
+            toggleBtn.addEventListener('click', () => {
+                document.body.classList.toggle('decepticon-mode');
+                toggleBtn.textContent = document.body.classList.contains('decepticon-mode')
+                    ? 'Autobot Mode 🛡️'
+                    : 'Decepticon Mode 👾';
+            });
+        }
+
+        const contactForm = document.getElementById('contactForm');
+        const feedbackBox = document.getElementById('formFeedback');
+
+        contactForm.addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            const name = document.getElementById('senderName').value.trim();
+            const email = document.getElementById('senderEmail').value.trim();
+            const topic = document.getElementById('inquiryTopic').value;
+            const message = document.getElementById('messageText').value.trim();
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            if (!name || !email || !message) {
+                feedbackBox.className = 'form-feedback error';
+                feedbackBox.innerHTML = '<strong>Transmission Failed:</strong> Please fill out your name, email address, and message.';
+                return;
+            }
+
+            if (!emailPattern.test(email)) {
+                feedbackBox.className = 'form-feedback error';
+                feedbackBox.innerHTML = '<strong>Invalid Email:</strong> Please enter a valid email address (e.g., name@domain.com).';
+                return;
+            }
+
+            if (message.length < 10) {
+                feedbackBox.className = 'form-feedback error';
+                feedbackBox.innerHTML = '<strong>Message Too Short:</strong> Please enter at least 10 characters.';
+                return;
+            }
+
+            const timestamp = new Date().toLocaleString();
+            feedbackBox.className = 'form-feedback success';
+            feedbackBox.innerHTML = `
+                <strong>Transmission Received!</strong><br>
+                Thank you, <strong>${escapeHTML(name)}</strong>. Your message regarding <strong>${escapeHTML(topic)}</strong> has been processed.<br>
+                <small>Confirmation sent to: ${escapeHTML(email)} • Logged at ${timestamp}</small>
+            `;
+
+            contactForm.reset();
+        });
+
+        function escapeHTML(str) {
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+    </script>
+
+</body>
+</html>
