@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contact | LittleBotsBigplanet</title>
+    <title>Contact | LittleBotsBigCity</title>
     <link rel="stylesheet" href="styles.css">
     <style>
         .contact-form {
@@ -29,31 +29,64 @@
             font-weight: bold;
             cursor: pointer;
         }
+        .contact-btn:hover {
+            background-color: #1e40af;
+        }
         body.decepticon-mode .contact-btn { background-color: #7e22ce; }
+        body.decepticon-mode .contact-btn:hover { background-color: #6b21a8; }
         .contact-status {
             margin-top: 10px;
             font-weight: bold;
             color: #1d4ed8;
         }
+        .contact-status.error { color: #dc2626; }
         body.decepticon-mode .contact-status { color: #d8b4fe; }
+        .message-log {
+            margin-top: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .log-card {
+            padding: 10px 14px;
+            border-left: 4px solid #1d4ed8;
+            background: rgba(29, 78, 216, 0.06);
+            border-radius: 4px;
+        }
+        body.decepticon-mode .log-card {
+            border-left-color: #9333ea;
+            background: rgba(147, 51, 234, 0.12);
+        }
     </style>
 </head>
 <body>
 
     <nav class="navbar">
-        <div class="nav-brand">LittleBotsBigplanet</div>
+        <div class="nav-brand">LittleBotsBigCity</div>
         <ul class="nav-menu">
             <li><a href="index.html" class="menu-link">Home</a></li>
             <li><a href="about.html" class="menu-link">About</a></li>
             <li><a href="index.html#figure-gallery" class="menu-link">Figure Gallery</a></li>
-            <li><a href="applications.html" class="menu-link">Applications</a></li>
+            <li><a href="applications.html" class="menu-link">Trip Planner</a></li>
             <li><a href="contact.html" class="menu-link">Contact</a></li>
+            <li><a href="mortgage.html" class="menu-link">Mortgage Calc</a></li>
+
+            <li class="dropdown">
+                <a href="index.html#goals" class="menu-link dropbtn">Focus Areas ▾</a>
+                <ul class="dropdown-content">
+                    <li><a href="index.html#figure-gallery">Outdoor Photography</a></li>
+                    <li><a href="applications.html">Trip Planner</a></li>
+                    <li><a href="index.html#goals">Linux &amp; Systems</a></li>
+                </ul>
+            </li>
+
             <li><button id="theme-toggle" class="toggle-btn">Decepticon Mode 👾</button></li>
         </ul>
     </nav>
 
     <div class="container">
         <header>
+            <img src="logo.jpg" alt="LittleBotsBigCity Logo" class="logo">
             <h1>Contact &amp; Collab</h1>
             <p>Have a question about a figure shoot, outdoor spot, or web project? Reach out below.</p>
         </header>
@@ -61,12 +94,12 @@
         <section>
             <h2>Direct Info</h2>
             <p><strong>Email:</strong> <a href="mailto:Shane.Rawlins14@login.cuny.edu" class="nav-link">Shane.Rawlins14@login.cuny.edu</a></p>
-            <p><strong>GitHub:</strong> <a href="https://github.com" target="_blank" class="nav-link">github.com</a></p>
+            <p><strong>GitHub:</strong> <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="nav-link">github.com</a></p>
         </section>
 
         <section>
             <h2>Send a Message</h2>
-            <form class="contact-form" onsubmit="return handleContact(event)">
+            <form id="contact-form" class="contact-form" novalidate>
                 <input type="text" id="sender-name" placeholder="Your Name" required>
                 <input type="email" id="sender-email" placeholder="Your Email" required>
                 <textarea id="sender-msg" rows="4" placeholder="Your message or figure shoot idea..." required></textarea>
@@ -75,32 +108,78 @@
             </form>
         </section>
 
+        <section>
+            <h2>Transmission Log</h2>
+            <div id="message-log" class="message-log">
+                <p id="empty-log-msg">No transmissions sent yet during this session.</p>
+            </div>
+        </section>
+
         <footer>
             <div class="footer-links">
                 <a href="index.html" class="nav-link">Home</a>
                 <a href="about.html" class="nav-link">About</a>
-                <a href="applications.html" class="nav-link">Applications</a>
+                <a href="applications.html" class="nav-link">Trip Planner</a>
             </div>
-            <p>&copy; 2026 LittleBotsBigplanet. All Rights Reserved.</p>
+            <p>&copy; 2026 LittleBotsBigCity. All Rights Reserved.</p>
         </footer>
     </div>
 
     <script>
         const toggleBtn = document.getElementById('theme-toggle');
-        toggleBtn.addEventListener('click', () => {
-            document.body.classList.toggle('decepticon-mode');
-            toggleBtn.textContent = document.body.classList.contains('decepticon-mode')
-                ? 'Autobot Mode 🛡️' : 'Decepticon Mode 👾';
-        });
-
-        function handleContact(e) {
-            e.preventDefault();
-            const name = document.getElementById('sender-name').value.trim();
-            document.getElementById('contact-status').textContent =
-                'Thanks, ' + name + '! Your message has been logged for LittleBotsBigplanet.';
-            e.target.reset();
-            return true;
+        if (toggleBtn) {
+            toggleBtn.addEventListener('click', () => {
+                document.body.classList.toggle('decepticon-mode');
+                toggleBtn.textContent = document.body.classList.contains('decepticon-mode')
+                    ? 'Autobot Mode 🛡️'
+                    : 'Decepticon Mode 👾';
+            });
         }
+
+        const contactForm = document.getElementById('contact-form');
+        const statusEl = document.getElementById('contact-status');
+        const logContainer = document.getElementById('message-log');
+
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const name = document.getElementById('sender-name').value.trim();
+            const email = document.getElementById('sender-email').value.trim();
+            const msg = document.getElementById('sender-msg').value.trim();
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            if (name.length < 2) {
+                statusEl.className = 'contact-status error';
+                statusEl.textContent = 'Please enter at least 2 characters for your name.';
+                return;
+            }
+            if (!emailRegex.test(email)) {
+                statusEl.className = 'contact-status error';
+                statusEl.textContent = 'Please enter a valid email address.';
+                return;
+            }
+            if (msg.length < 5) {
+                statusEl.className = 'contact-status error';
+                statusEl.textContent = 'Please enter a message of at least 5 characters.';
+                return;
+            }
+
+            const emptyMsg = document.getElementById('empty-log-msg');
+            if (emptyMsg) emptyMsg.remove();
+
+            const card = document.createElement('div');
+            card.className = 'log-card';
+            const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            card.innerHTML = '<strong></strong> <small>(' + time + ')</small><p></p>';
+            card.querySelector('strong').textContent = name + ' (' + email + ')';
+            card.querySelector('p').textContent = msg;
+            logContainer.prepend(card);
+
+            statusEl.className = 'contact-status';
+            statusEl.textContent = 'Thanks, ' + name + '! Your transmission has been logged for LittleBotsBigCity.';
+            contactForm.reset();
+        });
     </script>
 </body>
 </html>
+
