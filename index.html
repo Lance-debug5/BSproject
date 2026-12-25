@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LittleBotsBigCity | Transformers exploring the Big Apple</title>
+    <title>LittleBotsBigCity | Transformers Exploring the Big Apple</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-        <nav class="navbar">
+    <nav class="navbar">
         <div class="nav-brand">LittleBotsBigCity</div>
         <ul class="nav-menu">
             <li><a href="index.html" class="menu-link">Home</a></li>
@@ -18,7 +18,6 @@
             <li><a href="contact.html" class="menu-link">Contact</a></li>
             <li><a href="mortgage.html" class="menu-link">Mortgage Calc</a></li>
 
-            <!-- Interactive Dropdown Submenu Feature -->
             <li class="dropdown">
                 <a href="#goals" class="menu-link dropbtn">Focus Areas ▾</a>
                 <ul class="dropdown-content">
@@ -28,11 +27,9 @@
                 </ul>
             </li>
 
-            <!-- Autobot / Decepticon Faction Toggle Controller -->
             <li><button id="theme-toggle" class="toggle-btn">Decepticon Mode 👾</button></li>
         </ul>
     </nav>
-
 
     <div class="container">
         <header>
@@ -42,26 +39,29 @@
 
         <section id="welcome">
             <h2>Welcome</h2>
-            <p>Welcome to LittleBotsBigCity! This is where small figuress meet the big apple.</p>
+            <p>Welcome to LittleBotsBigCity! This is where small figures meet the Big Apple.</p>
         </section>
 
         <section id="bio">
             <h2>A lil about me</h2>
-            <p>My real name is Shane, though I also go by Lance—either works! I'm a Computer Information Systems major in my second-to-last semester. When I'm not coding or exploring what's next after graduation, I take My Transformers figures out into parks, trails, and cityscapes to blend the two worlds.</p>
+            <p>My real name is Shane, though I also go by Lance—either works! I'm a Computer Information Systems major in my second-to-last semester. When I'm not coding or exploring what's next after graduation, I take my Transformers figures out into parks, trails, and cityscapes to blend the two worlds.</p>
         </section>
 
         <section id="goals">
             <h2>Goals</h2>
-            <p>I'm aiming to grow LittleBotsBigplanet as both an outdoor figure photography archive and a showcase for my programming and web development skills using JavaScript, HTML/CSS, and Linux.</p>
+            <p>I'm aiming to grow LittleBotsBigCity as both an outdoor figure photography archive and a showcase for my programming and web development skills using JavaScript, HTML/CSS, and Linux.</p>
         </section>
      
-  <section id="figure-gallery">
+        <section id="figure-gallery">
             <h2>Outdoor Figure Expeditions</h2>
             <p class="portfolio-desc">Hover over any shot to inspect the figure and field notes, or click a card to open its dedicated figure page.</p>
 
             <div class="figure-grid">
                 <a href="figure-optimus.html" class="figure-card">
-                    <img src="OptimusD.jpg" alt="Optimus Prime Outdoor Shot">
+                    <figure>
+                        <img src="OptimusD.jpg" alt="Optimus Prime Outdoor Shot">
+                        <figcaption class="figure-caption">Optimus Prime — Field Recon</figcaption>
+                    </figure>
                     <div class="figure-overlay">
                         <span class="faction-tag">Autobot • Commander</span>
                         <h3>Optimus Prime — Field Recon</h3>
@@ -71,7 +71,10 @@
                 </a>
 
                 <a href="figure-jazz.html" class="figure-card">
-                    <img src="Jazz.png" alt="Autobot Jazz Sunny Day Shot">
+                    <figure>
+                        <img src="Jazz.png" alt="Autobot Jazz Sunny Day Shot">
+                        <figcaption class="figure-caption">Jazz — A Sunny Day Out</figcaption>
+                    </figure>
                     <div class="figure-overlay">
                         <span class="faction-tag">Autobot • Special Ops</span>
                         <h3>Jazz — A Sunny Day Out</h3>
@@ -81,7 +84,10 @@
                 </a>
 
                 <a href="figure-jazz-overpass.html" class="figure-card">
-                    <img src="JazzAt.jpg" alt="Jazz Overpass Lookout Shot">
+                    <figure>
+                        <img src="JazzAt.jpg" alt="Jazz Overpass Lookout Shot">
+                        <figcaption class="figure-caption">Jazz — Overpass Lookout</figcaption>
+                    </figure>
                     <div class="figure-overlay">
                         <span class="faction-tag">Autobot • Highway Watch</span>
                         <h3>Jazz — Overpass Lookout</h3>
@@ -91,7 +97,10 @@
                 </a>
 
                 <a href="figure-shockwave.html" class="figure-card">
-                    <img src="ShockWave.png" alt="Decepticon Shockwave Outdoor Shot">
+                    <figure>
+                        <img src="ShockWave.png" alt="Decepticon Shockwave Outdoor Shot">
+                        <figcaption class="figure-caption">Shockwave — Sector Scan</figcaption>
+                    </figure>
                     <div class="figure-overlay">
                         <span class="faction-tag">Decepticon • Scientific Ops</span>
                         <h3>Shockwave — Sector Scan</h3>
@@ -139,7 +148,6 @@
             </div>
         </section>
 
-
         <footer>
             <div class="footer-links">
                 <a href="https://github.com" target="_blank" class="nav-link">GitHub</a>
@@ -149,86 +157,3 @@
             <p>&copy; 2026 LittleBotsBigCity. All Rights Reserved.</p>
         </footer>
     </div>
-
-    <script>
-        const toggleBtn = document.getElementById('theme-toggle');
-        toggleBtn.addEventListener('click', () => {
-            document.body.classList.toggle('decepticon-mode');
-            if (document.body.classList.contains('decepticon-mode')) {
-                toggleBtn.textContent = 'Autobot Mode 🛡️';
-            } else {
-                toggleBtn.textContent = 'Decepticon Mode 👾';
-            }
-        });
-
-        document.addEventListener('mousemove', function(e) {
-            const particle = document.createElement('div');
-            particle.className = 'trail-particle';
-            particle.style.left = e.clientX + 'px';
-            particle.style.top = e.clientY + 'px';
-            document.body.appendChild(particle);
-            setTimeout(() => {
-                particle.style.transform = 'translate(-50%, -50%) scale(0)';
-                particle.style.opacity = '0';
-            }, 10);
-            setTimeout(() => {
-                particle.remove();
-            }, 500);
-        });
-
-        let currentIndex = 0;
-        let autoPlayTimer;
-
-        showSlide(currentIndex);
-        startAutoPlay();
-
-        function changeSlide(step) {
-            showSlide(currentIndex + step);
-            resetAutoPlay();
-        }
-
-        function goToSlide(index) {
-            showSlide(index);
-            resetAutoPlay();
-        }
-
-        function showSlide(index) {
-            let slides = document.getElementsByClassName("slide");
-            let thumbs = document.getElementsByClassName("thumb");
-
-            if (index >= slides.length) {
-                currentIndex = 0;
-            } else if (index < 0) {
-                currentIndex = slides.length - 1;
-            } else {
-                currentIndex = index;
-            }
-
-            for (let i = 0; i < slides.length; i++) {
-                slides[i].style.display = "none";
-            }
-
-            for (let i = 0; i < thumbs.length; i++) {
-                thumbs[i].classList.remove("active");
-            }
-
-            slides[currentIndex].style.display = "block";
-            if (thumbs[currentIndex]) {
-                thumbs[currentIndex].classList.add("active");
-            }
-        }
-
-        function startAutoPlay() {
-            autoPlayTimer = setInterval(function () {
-                showSlide(currentIndex + 1);
-            }, 3500);
-        }
-
-        function resetAutoPlay() {
-            clearInterval(autoPlayTimer);
-            startAutoPlay();
-        }
-    </script>
-
-</body>
-</html>
