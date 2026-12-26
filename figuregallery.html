@@ -168,14 +168,15 @@
         <section>
             <h2>Community &amp; Field Archive</h2>
             <p>Green location badges show spots open for fellow collectors to visit.</p>
-            <div class="filter-bar">
-                <button class="filter-btn active" id="filter-all" onclick="filterGallery('all', this)">All Figures</button>
-                <button class="filter-btn" onclick="filterGallery('autobot', this)">Autobots</button>
-                <button class="filter-btn" onclick="filterGallery('decepticon', this)">Decepticons</button>
-                <button class="filter-btn" onclick="filterGallery('has-location', this)">Shared Locations Only</button>
-            </div>
-            <div class="archive-grid" id="archive-grid"></div>
-        </section>
+                  <div class="filter-bar">
+             <button type="button" class="filter-btn active" id="filter-all" onclick="filterGallery('all', this)">All Figures</button>
+             <button type="button" class="filter-btn" onclick="filterGallery('autobot', this)">Autobots</button>
+             <button type="button" class="filter-btn" onclick="filterGallery('decepticon', this)">Decepticons</button>
+             <button type="button" class="filter-btn" onclick="filterGallery('has-location', this)">Shared Locations Only</button>
+         </div>
+         <div class="archive-grid" id="archive-grid"></div>
+     </section>
+
 
         <footer>
             <div class="footer-links">
@@ -188,19 +189,30 @@
         </footer>
     </div>
     <script>
-        const toggleBtn = document.getElementById('theme-toggle');
-        if (localStorage.getItem('siteTheme') === 'decepticon') {
-            document.body.classList.add('decepticon-mode');
-            if (toggleBtn) toggleBtn.textContent = 'Autobot Mode 🛡️';
-        }
-        if (toggleBtn) {
-            toggleBtn.addEventListener('click', () => {
-                document.body.classList.toggle('decepticon-mode');
-                const isDecepticon = document.body.classList.contains('decepticon-mode');
-                localStorage.setItem('siteTheme', isDecepticon ? 'decepticon' : 'autobot');
-                toggleBtn.textContent = isDecepticon ? 'Autobot Mode 🛡️' : 'Decepticon Mode 👾';
-            });
-        }
+            const toggleBtn = document.getElementById('theme-toggle');
+
+     function applySavedTheme() {
+         const saved = localStorage.getItem('siteTheme');
+         if (saved === 'decepticon') {
+             document.body.classList.add('decepticon-mode');
+             if (toggleBtn) toggleBtn.textContent = 'Autobot Mode 🛡️';
+         } else {
+             document.body.classList.remove('decepticon-mode');
+             if (toggleBtn) toggleBtn.textContent = 'Decepticon Mode 👾';
+         }
+     }
+
+     applySavedTheme();
+
+     if (toggleBtn) {
+         toggleBtn.addEventListener('click', () => {
+             document.body.classList.toggle('decepticon-mode');
+             const isDecepticon = document.body.classList.contains('decepticon-mode');
+             localStorage.setItem('siteTheme', isDecepticon ? 'decepticon' : 'autobot');
+             toggleBtn.textContent = isDecepticon ? 'Autobot Mode 🛡️' : 'Decepticon Mode 👾';
+         });
+     }
+
 
         const DEFAULT_POSTS = [
             { id: 'seed-1', title: 'Optimus Prime — Field Recon', faction: 'autobot', author: 'Shane (Founder)', image: 'OptimusD.jpg', locPrivacy: 'area', location: 'Bronx Trails, NY', notes: 'Captured outdoors with natural lighting and low-angle forced perspective.', createdAt: 'Featured' },
