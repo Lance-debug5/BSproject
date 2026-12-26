@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio &amp; CIS Projects | LittleBotsBigCity</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 18px;
+            margin-top: 14px;
+        }
+        .proj-card {
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            padding: 18px;
+            background: #f8fafc;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .proj-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+        }
+        body.decepticon-mode .proj-card {
+            background: #1e1b2e;
+            border-color: #6d28d9;
+        }
+        .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin: 10px 0 14px;
+        }
+        .tech-tag {
+            font-size: 0.76rem;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 999px;
+            background: rgba(29, 78, 216, 0.12);
+            color: #1d4ed8;
+        }
+        body.decepticon-mode .tech-tag {
+            background: rgba(168, 85, 247, 0.2);
+            color: #d8b4fe;
+        }
+        .demo-link {
+            display: inline-block;
+            text-align: center;
+            background: #1d4ed8;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 9px 14px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        .demo-link:hover { background: #1e40af; }
+        body.decepticon-mode .demo-link { background: #7e22ce; }
+        body.decepticon-mode .demo-link:hover { background: #6b21a8; }
+
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 12px;
+        }
+        .skill-pill {
+            padding: 8px 14px;
+            border-radius: 8px;
+            border: 1px solid #93c5fd;
+            background: #ffffff;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        body.decepticon-mode .skill-pill {
+            background: #1e1b2e;
+            border-color: #7e22ce;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-brand">LittleBotsBigCity</div>
+        <ul class="nav-menu">
+            <li><a href="index.html" class="menu-link">Home</a></li>
+            <li><a href="about.html" class="menu-link">About</a></li>
+            <li class="dropdown">
+                <a href="figuregallery.html" class="menu-link dropbtn">Figure Gallery ▾</a>
+                <ul class="dropdown-content">
+                    <li><a href="figuregallery.html">Community Feed &amp; Spots</a></li>
+                    <li><a href="account.html">My Account &amp; Uploads</a></li>
+                </ul>
+            </li>
+            <li><a href="tripplanner.html" class="menu-link">Trip Planner</a></li>
+            <li><a href="portfolio.html" class="menu-link">Portfolio</a></li>
+            <li><a href="account.html" class="menu-link">My Account</a></li>
+            <li><a href="contact.html" class="menu-link">Contact</a></li>
+            <li><button id="theme-toggle" class="toggle-btn">Decepticon Mode 👾</button></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <header>
+            <img src="logo.jpg" alt="LittleBotsBigCity Logo" class="logo">
+            <h1>Developer &amp; Photography Portfolio</h1>
+            <p>A showcase of my Computer Information Systems web applications, JavaScript tools, and outdoor figure photography.</p>
+        </header>
+
+        <section>
+            <h2>Featured Web &amp; JavaScript Applications</h2>
+            <p>Each application below was built from scratch and integrated directly into the LittleBotsBigCity platform.</p>
+
+            <div class="portfolio-grid">
+                <article class="proj-card">
+                    <div>
+                        <h3>1. Community Shoot-Spot &amp; Account System</h3>
+                        <p>Full client-side account registration, authentication, image uploads, 3-tier location privacy controls, and CRUD post management.</p>
+                        <div class="tech-tags">
+                            <span class="tech-tag">JavaScript ES6</span>
+                            <span class="tech-tag">localStorage API</span>
+                            <span class="tech-tag">FileReader</span>
+                        </div>
+                    </div>
+                    <a href="figuregallery.html" class="demo-link">Launch Community Gallery →</a>
+                </article>
+
+                <article class="proj-card">
+                    <div>
+                        <h3>2. Shoot-Spot &amp; Convention Trip Planner</h3>
+                        <p>Dynamically pulls shared community locations to estimate round-trip fuel budgets with Google Maps integration, plus a multi-day expo discount calculator.</p>
+                        <div class="tech-tags">
+                            <span class="tech-tag">DOM Manipulation</span>
+                            <span class="tech-tag">Dynamic Data</span>
+                            <span class="tech-tag">HTML5 / CSS3</span>
+                        </div>
+                    </div>
+                    <a href="tripplanner.html" class="demo-link">Open Trip Planner →</a>
+                </article>
+
+                <article class="proj-card">
+                    <div>
+                        <h3>3. Collector Account &amp; Upload Dashboard</h3>
+                        <p>Profile management portal allowing collectors to update credentials, switch factions, and edit or delete uploaded figure posts.</p>
+                        <div class="tech-tags">
+                            <span class="tech-tag">State Management</span>
+                            <span class="tech-tag">CRUD Logic</span>
+                            <span class="tech-tag">Responsive UI</span>
+                        </div>
+                    </div>
+                    <a href="account.html" class="demo-link">View Account Portal →</a>
+                </article>
+
+                <article class="proj-card">
+                    <div>
+                        <h3>4. Validated Transmission Contact Log</h3>
+                        <p>Interactive contact form with regex email validation, input sanitization, and a persistent timestamped message feed.</p>
+                        <div class="tech-tags">
+                            <span class="tech-tag">Form Validation</span>
+                            <span class="tech-tag">Regex</span>
+                            <span class="tech-tag">UI Feedback</span>
+                        </div>
+                    </div>
+                    <a href="contact.html" class="demo-link">Test Contact Form →</a>
+                </article>
+            </div>
+        </section>
+
+        <section>
+            <h2>Technical Skills &amp; Coursework Focus</h2>
+            <p>Core technologies developed during my Computer Information Systems degree:</p>
+            <div class="skills-list">
+                <span class="skill-pill">HTML5 &amp; Semantic Markup</span>
+                <span class="skill-pill">CSS3 Grid, Flexbox &amp; Responsive Design</span>
+                <span class="skill-pill">JavaScript (DOM &amp; localStorage)</span>
+                <span class="skill-pill">Linux &amp; Command-Line Systems</span>
+                <span class="skill-pill">Git &amp; GitHub Pages Deployment</span>
+                <span class="skill-pill">Outdoor Macro &amp; Forced-Perspective Photography</span>
+            </div>
+        </section>
+
+        <footer>
+            <div class="footer-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="figuregallery.html" class="nav-link">Figure Gallery</a>
+                <a href="tripplanner.html" class="nav-link">Trip Planner</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+            </div>
+            <p>&copy; 2026 LittleBotsBigCity. All Rights Reserved.</p>
+        </footer>
+    </div>
+
+    <script>
+        const toggleBtn = document.getElementById('theme-toggle');
+        if (localStorage.getItem('siteTheme') === 'decepticon') {
+            document.body.classList.add('decepticon-mode');
+            if (toggleBtn) toggleBtn.textContent = 'Autobot Mode 🛡️';
+        }
+        if (toggleBtn) {
+            toggleBtn.addEventListener('click', () => {
+                document.body.classList.toggle('decepticon-mode');
+                const isDecepticon = document.body.classList.contains('decepticon-mode');
+                localStorage.setItem('siteTheme', isDecepticon ? 'decepticon' : 'autobot');
+                toggleBtn.textContent = isDecepticon ? 'Autobot Mode 🛡️' : 'Decepticon Mode 👾';
+            });
+        }
+    </script>
+</body>
+</html>
