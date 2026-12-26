@@ -705,3 +705,165 @@ body.decepticon-mode .thumb.active {
         width: 94%;
     }
 }
+/* =========================================================
+   TABLET & MOBILE RESPONSIVENESS (iPads, Tablets & Phones)
+   ========================================================= */
+
+/* Global Image & Box-Sizing Safety */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* 1. Tablet Screens (1024px and below) */
+@media (max-width: 1024px) {
+    .navbar {
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 14px 20px;
+        gap: 12px;
+    }
+
+    .nav-menu {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+        padding: 0;
+    }
+
+    .container {
+        width: 92%;
+        max-width: 900px;
+        margin: 20px auto;
+        padding: 22px;
+    }
+
+    .figure-grid,
+    .archive-grid,
+    .uploads-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+    }
+}
+
+/* 2. Mobile Phones (640px and below) */
+@media (max-width: 640px) {
+    body {
+        overflow-x: hidden;
+    }
+
+    .navbar {
+        flex-direction: column;
+        align-items: center;
+        padding: 12px;
+        gap: 10px;
+    }
+
+    .nav-brand {
+        font-size: 1.35rem;
+    }
+
+    .nav-menu {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        width: 100%;
+        gap: 8px;
+        padding: 0;
+        list-style: none;
+    }
+
+    .nav-menu li {
+        width: 100%;
+        text-align: center;
+    }
+
+    /* Make the theme toggle button span full width at bottom of mobile menu */
+    .nav-menu li:last-child {
+        grid-column: 1 / -1;
+    }
+
+    .menu-link,
+    .toggle-btn {
+        display: block;
+        width: 100%;
+        padding: 9px 10px;
+        font-size: 0.9rem;
+        text-align: center;
+    }
+
+    /* Mobile Dropdown Submenu */
+    .dropdown-content {
+        position: static;
+        width: 100%;
+        box-shadow: none;
+        margin-top: 4px;
+    }
+
+    .container {
+        width: 95%;
+        margin: 12px auto;
+        padding: 16px;
+    }
+
+    header h1 {
+        font-size: 1.6rem;
+    }
+
+    .logo {
+        max-width: 110px;
+    }
+
+    /* Stack all cards & grids into 1 clean column on phones */
+    .figure-grid,
+    .archive-grid,
+    .uploads-grid,
+    .gear-grid,
+    .about-stats,
+    .acct-stats,
+    .comm-form,
+    .acct-form {
+        grid-template-columns: 1fr !important;
+        gap: 14px;
+    }
+
+    /* Full-width form inputs and buttons for easy thumb tapping */
+    input,
+    select,
+    textarea,
+    button,
+    .app-btn,
+    .primary-btn,
+    .contact-btn {
+        width: 100% !important;
+        max-width: 100% !important;
+        font-size: 16px !important; /* Prevents iOS Safari auto-zoom on tap */
+    }
+
+    /* Slideshow & Thumbnails scaling on mobile */
+    .showcase-image {
+        max-height: 260px;
+        object-fit: cover;
+    }
+
+    .thumbnails {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+    }
+
+    .thumb {
+        width: 60px;
+        height: 45px;
+    }
+
+    .footer-links {
+        flex-direction: column;
+        gap: 8px;
+        align-items: center;
+    }
+}
