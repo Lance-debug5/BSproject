@@ -197,30 +197,19 @@
         </footer>
     </div>
     <script>
-            const toggleBtn = document.getElementById('theme-toggle');
-
-     function applySavedTheme() {
-         const saved = localStorage.getItem('siteTheme');
-         if (saved === 'decepticon') {
-             document.body.classList.add('decepticon-mode');
-             if (toggleBtn) toggleBtn.textContent = 'Autobot Mode 🛡️';
-         } else {
-             document.body.classList.remove('decepticon-mode');
-             if (toggleBtn) toggleBtn.textContent = 'Decepticon Mode 👾';
-         }
-     }
-
-     applySavedTheme();
-
-     if (toggleBtn) {
-         toggleBtn.addEventListener('click', () => {
-             document.body.classList.toggle('decepticon-mode');
-             const isDecepticon = document.body.classList.contains('decepticon-mode');
-             localStorage.setItem('siteTheme', isDecepticon ? 'decepticon' : 'autobot');
-             toggleBtn.textContent = isDecepticon ? 'Autobot Mode 🛡️' : 'Decepticon Mode 👾';
-         });
-     }
-
+        const toggleBtn = document.getElementById('theme-toggle');
+        if (localStorage.getItem('siteTheme') === 'decepticon') {
+            document.body.classList.add('decepticon-mode');
+            if (toggleBtn) toggleBtn.textContent = 'Autobot Mode 🛡️';
+        }
+        if (toggleBtn) {
+            toggleBtn.addEventListener('click', () => {
+                document.body.classList.toggle('decepticon-mode');
+                const isDecepticon = document.body.classList.contains('decepticon-mode');
+                localStorage.setItem('siteTheme', isDecepticon ? 'decepticon' : 'autobot');
+                toggleBtn.textContent = isDecepticon ? 'Autobot Mode 🛡️' : 'Decepticon Mode 👾';
+            });
+        }
 
         const DEFAULT_POSTS = [
             { id: 'seed-1', title: 'Optimus Prime — Field Recon', faction: 'autobot', author: 'Shane (Founder)', image: 'OptimusD.jpg', locPrivacy: 'area', location: 'Bronx Trails, NY', notes: 'Captured outdoors with natural lighting and low-angle forced perspective.', createdAt: 'Featured' },
@@ -299,7 +288,6 @@
             }
             renderGallery();
         }
-
         function toggleLocationInput() {
             const privacy = document.getElementById('post-loc-privacy').value;
             const wrapper = document.getElementById('location-input-wrapper');
@@ -367,6 +355,7 @@
 
         function renderGallery() {
             const grid = document.getElementById('archive-grid');
+            if (!grid) return;
             const currentUser = getCurrentUser();
             const allPosts = [...getCommunityPosts(), ...DEFAULT_POSTS];
             document.getElementById('filter-all').textContent = 'All Figures (' + allPosts.length + ')';
@@ -386,7 +375,6 @@
                 const locLabel = isShared ? (post.locPrivacy === 'area' ? 'Area: ' : 'Spot: ') + post.location : 'Location Private';
                 const canDelete = currentUser && post.author === currentUser.username && !post.id.startsWith('seed-');
 
-                const fig = document.createElement('figure');
                 const fig = document.createElement('figure');
                 const img = document.createElement('img');
                 img.src = post.image;
