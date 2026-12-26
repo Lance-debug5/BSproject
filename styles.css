@@ -867,3 +867,85 @@ img {
         align-items: center;
     }
 }
+/* =========================================================
+   MOBILE NAVBAR & LAYOUT OVERRIDE (Phones <= 768px)
+   ========================================================= */
+@media screen and (max-width: 768px) {
+    html, body {
+        max-width: 100%;
+        overflow-x: hidden;
+    }
+
+    .navbar {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: 100% !important;
+        padding: 12px 10px !important;
+        gap: 10px !important;
+        position: static !important;
+    }
+
+    .nav-brand {
+        font-size: 1.3rem !important;
+        text-align: center !important;
+        width: 100% !important;
+    }
+
+    .nav-menu {
+        display: grid !important;
+        grid-template-columns: repeat(2, 1fr) !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        gap: 8px !important;
+        list-style: none !important;
+    }
+
+    .nav-menu > li {
+        width: 100% !important;
+        margin: 0 !important;
+        text-align: center !important;
+    }
+
+    /* Make the Decepticon Mode button span both columns at the bottom */
+    .nav-menu > li:last-child {
+        grid-column: 1 / -1 !important;
+    }
+
+    .menu-link,
+    .dropbtn,
+    .toggle-btn {
+        display: block !important;
+        width: 100% !important;
+        padding: 9px 6px !important;
+        font-size: 0.88rem !important;
+        text-align: center !important;
+        white-space: normal !important;
+        box-sizing: border-box !important;
+    }
+
+    /* Keep dropdown from overflowing sideways on mobile */
+    .dropdown {
+        position: relative !important;
+        width: 100% !important;
+    }
+
+    .dropdown-content {
+        position: static !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        box-shadow: none !important;
+        margin-top: 4px !important;
+    }
+
+    .container {
+        width: 94% !important;
+        max-width: 100% !important;
+        margin: 14px auto !important;
+        padding: 16px !important;
+        box-sizing: border-box !important;
+    }
+}
